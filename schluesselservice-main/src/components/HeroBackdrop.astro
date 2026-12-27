@@ -7,8 +7,8 @@
  *
  * Die Abdunklung ist nicht dekorativ: Alle Fotos haben helle Bereiche, weiße
  * Schrift wäre darauf unlesbar. Die Werte sind gemessen (WCAG gegen die
- * hellsten 5 % der Pixel im Textbereich) und liegen bei ~7:1 (AAA).
- * Beim Aufhellen unbedingt nachrechnen — ab ca. /65 fällt es unter AA.
+ * hellsten 5 % der Pixel im Textbereich). Seit dem Redesign neutral
+ * schwarz statt orange getönt; Werte siehe OVERLAY. Beim Aufhellen nachrechnen.
  */
 export interface Props {
   /** Dateiname ohne Breiten-Suffix und Endung, inkl. Pfad ab /images/ */
@@ -32,9 +32,12 @@ export interface Props {
 const { base, widths, width, height, alt, objectPosition, overlay = 'standard' } = Astro.props;
 
 // Als Literale ausgeschrieben, damit Tailwind die Klassen beim Scannen findet.
+// Türblau statt Schwarz (Markenfläche). Mobil liegt Text über der ganzen
+// Breite → gleichmäßige Abdunklung; ab md steht der Text links → Verlauf.
+// Türblau /80 über reinem Weiß ergibt ~6:1, /78 ~5,6:1 — beides ≥ AA.
 const OVERLAY = {
-  standard: 'bg-gradient-to-br from-gray-950/80 via-gray-900/72 to-orange-950/75',
-  leicht: 'bg-gradient-to-br from-gray-950/70 via-gray-900/62 to-orange-950/65',
+  standard: 'bg-door/80 md:bg-transparent md:bg-gradient-to-r md:from-door md:via-door/85 md:to-door/25',
+  leicht: 'bg-door/78 md:bg-transparent md:bg-gradient-to-r md:from-door md:via-door/80 md:to-door/15',
 } as const;
 const largest = Math.max(...widths);
 const src = `${base}-${largest}.webp`;

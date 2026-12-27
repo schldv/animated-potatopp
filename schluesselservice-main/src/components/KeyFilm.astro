@@ -1,0 +1,111 @@
+---
+/**
+ * „Fünf Stifte trennen Sie von Ihrer Wohnung.“ — echter 3D-Stiftzylinder
+ * (Three.js, src/scripts/keyfilm3d.ts): klares Acryl-Gehäuse wie bei einem
+ * Übungszylinder, Kernstifte aus Messing, Gehäusestifte aus Stahl, Federn.
+ * Die Mechanik ist gerechnet, nicht animiert — Details im Skript.
+ *
+ * Laden: Three.js wird erst nachgeladen, wenn der Abschnitt in die Nähe
+ * kommt (eigenes Skript-Bundle von der eigenen Domain → CSP script-src
+ * 'self' bleibt gültig). Ohne WebGL oder JavaScript steht ein Standbild da.
+ *
+ * Scrollen schiebt den Schlüssel ein; der Regler übernimmt auf Wunsch.
+ * Bei reduzierter Bewegung läuft nichts von selbst, der Regler bleibt.
+ */
+---
+
+<section class="bg-door text-white py-20 md:py-28" data-keyfilm>
+  <div class="container-main">
+    <div class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+      <h2 class="section-title !mb-0 !text-white max-w-[14ch]">Fünf Stifte trennen Sie von Ihrer Wohnung.</h2>
+      <p class="text-[1.0625rem] md:text-lg leading-relaxed text-white/80 max-w-[30rem] lg:pb-2">
+        Stehen alle Trennfugen auf einer Linie, dreht sich der Zylinder. Der Schlüssel macht das, unser Werkzeug auch.
+        Darum bleiben Tür und Schloss in über 95 % der Fälle heil.
+      </p>
+    </div>
+
+    <div class="relative mt-8 aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2.1/1] overflow-hidden rounded-lg">
+      <img
+        src="/images/schmidt24/film/schluessel-20.webp"
+        width="1440"
+        height="720"
+        alt="Schnitt durch einen Schließzylinder mit eingeschobenem Schlüssel: alle fünf Stiftpaare stehen auf der Trennlinie."
+        loading="lazy"
+        decoding="async"
+        class="keyfilm-poster absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+      />
+      <canvas class="keyfilm-canvas absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="keyfilm-controls invisible mt-4 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr_auto]">
+      <label for="keyfilm-range" class="text-sm font-bold">Schlüssel einschieben</label>
+      <input
+        id="keyfilm-range"
+        type="range"
+        min="0"
+        max="1000"
+        step="1"
+        value="0"
+        class="keyfilm-range keyfilm-range--light col-span-2 row-start-2 sm:col-span-1 sm:row-start-1 sm:col-start-2"
+        aria-valuetext="Gesperrt"
+      />
+      <output for="keyfilm-range" class="keyfilm-status justify-self-end rounded-md bg-[#fdecea] px-3.5 py-1 text-sm font-bold text-[#7f1d1d] transition-colors duration-200">Gesperrt</output>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-keyfilm]').forEach((root) => {
+    const canvas = root.querySelector<HTMLCanvasElement>('.keyfilm-canvas');
+    const poster = root.querySelector<HTMLImageElement>('.keyfilm-poster');
+    const controls = root.querySelector<HTMLElement>('.keyfilm-controls');
+    const range = root.querySelector<HTMLInputElement>('.keyfilm-range');
+    const status = root.querySelector<HTMLElement>('.keyfilm-status');
+    if (!canvas || !range || !status || !controls) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const start = new IntersectionObserver(async (entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      const { createKeyFilm } = await import('../scripts/keyfilm3d');
+      const film = createKeyFilm(canvas, reduce);
+      if (!film) return; // kein WebGL → Standbild bleibt
+
+      canvas.classList.replace('opacity-0', 'opacity-100');
+      poster?.classList.add('opacity-0');
+      controls.classList.remove('invisible');
+
+      let shownOpen: boolean | null = null;
+      film.onState((open, t) => {
+        if (document.activeElement !== range) range.value = String(Math.round(t * 1000));
+        if (open === shownOpen) return;
+        shownOpen = open;
+        const label = open ? 'Offen' : 'Gesperrt';
+        status.textContent = label;
+        range.setAttribute('aria-valuetext', label);
+        status.classList.toggle('bg-sun', open);
+        status.classList.toggle('text-ink', open);
+        status.classList.toggle('bg-[#fdecea]', !open);
+        status.classList.toggle('text-[#7f1d1d]', !open);
+      });
+
+      let manual = false;
+      range.addEventListener('input', () => {
+        manual = true;
+        film.setTarget(Number(range.value) / 1000);
+      });
+
+      function onScroll() {
+        if (manual || reduce) return;
+        const r = canvas!.getBoundingClientRect();
+        const h = window.innerHeight;
+        // Start: Bühne taucht unten auf. Ende: nach 60 % Bildschirmhöhe.
+        film!.setTarget((h * 0.85 - r.top) / (h * 0.6));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }, { rootMargin: '400px 0px' });
+    start.observe(root);
+  });
+</script>

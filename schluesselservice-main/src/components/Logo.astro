@@ -1,0 +1,46 @@
+---
+/**
+ * Bildmarke Schlüsseldienst Schmidt: ein Schlüssel, dessen runde Reide das
+ * Monogramm „S“ trägt — wie der gravierte Schmidt-Schlüssel im Hero.
+ *
+ *  variant 'key' — ganzer Schlüssel (Reide + Bart mit Zacken), quer; für die
+ *                  Kopfzeile. Seitenverhältnis 7:4 (z. B. h-8 w-14).
+ *  variant 'bow' — nur die Reide mit „S“, quadratisch; für kleine Flächen
+ *                  (Favicon, Visitenkarte).
+ *  tone 'sun'    — gelber Schlüssel, Monogramm in Tinte (auf Blau/Hell)
+ *  tone 'ink'    — Schlüssel in Tinte, Monogramm gelb (auf Gelb)
+ */
+interface Props {
+  class?: string;
+  variant?: 'key' | 'bow';
+  tone?: 'sun' | 'ink';
+}
+const { class: className, variant = 'key', tone = 'sun' } = Astro.props;
+const body = tone === 'sun' ? '#f2b705' : '#0e1116';
+const mark = tone === 'sun' ? '#0e1116' : '#f2b705';
+const edge = tone === 'sun' ? '#c99400' : '#000000';
+
+// „S“ als Linienzug, optisch zentriert in der Reide (Mittelpunkt 16/16).
+const S = 'M20.6 10.9c-1.2-1.6-2.8-2.3-4.7-2.3-2.7 0-4.5 1.5-4.5 3.6 0 2.3 2 3 4.7 3.8 2.8.8 4.9 1.8 4.9 4.3 0 2.3-2.1 3.8-4.8 3.8-2.2 0-4-.9-5.2-2.6';
+---
+
+{variant === 'key' ? (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 32" class={className ?? 'h-8 w-14'} aria-hidden="true">
+    <!-- Bart mit Schließung (Zacken nach unten) -->
+    <path
+      d="M27 12.6H50.6c.6 0 1.1.2 1.5.6l2.4 2.4a1 1 0 0 1 0 1.4l-2.4 2.4c-.4.4-.9.6-1.5.6H48.5l-1.7 3h-2.6l-1.6-3h-2.2l-1.9 3.6h-2.7l-1.7-3.6H27Z"
+      fill={body}
+    />
+    <rect x="27" y="15.3" width="22" height="1.1" rx=".55" fill={edge} opacity=".45" />
+    <!-- Reide -->
+    <circle cx="16" cy="16" r="14.5" fill={body} />
+    <circle cx="16" cy="16" r="11.6" fill="none" stroke={edge} stroke-width="1" opacity=".5" />
+    <path d={S} fill="none" stroke={mark} stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+) : (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class={className ?? 'h-8 w-8'} aria-hidden="true">
+    <circle cx="16" cy="16" r="15.5" fill={body} />
+    <circle cx="16" cy="16" r="12.4" fill="none" stroke={edge} stroke-width="1" opacity=".5" />
+    <path d={S} fill="none" stroke={mark} stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}

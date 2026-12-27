@@ -1,5 +1,8 @@
 ---
 import { CITY_SERVICES } from '../data/services';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { qrSvg } from '../lib/qr';
 
 interface Props {
   city?: string;
@@ -28,64 +31,91 @@ const kontaktHref = citySlug ? `/${citySlug}/kontakt` : '/kontakt';
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
 const year = new Date().getFullYear();
+// QR-Code für die Visitenkarte: wählt direkt die Nummer.
+const qrCode = await qrSvg(`tel:${phone}`);
 ---
 
-<footer class="bg-gray-950 text-gray-400 mt-20">
-  <div class="container-main py-14">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
+<footer class="relative overflow-hidden bg-door text-white">
+  <!-- Lichtkegel wie auf dem Studio-Hintergrund der Schloss-Animation -->
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_75%_40%,#2a6ad0_0%,transparent_70%)] opacity-70" aria-hidden="true"></div>
 
-      <!-- Firma -->
-      <div>
-        <div class="flex items-center gap-2.5 mb-5">
-          <div class="w-7 h-7 bg-orange-600 rounded-md flex items-center justify-center flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-            </svg>
-          </div>
-          <span class="text-white font-bold text-sm">Schlüsseldienst Schmidt</span>
-        </div>
-        <address class="not-italic text-sm space-y-1 text-gray-500">
-          {city && (
-            <p class="mt-3 text-gray-400">
-              Einsatzgebiet: <span class="text-gray-300">{city} & Umgebung</span>
-            </p>
-          )}
-          <p class="mt-4">
-            <a href={`tel:${phone}`} class="text-orange-500 hover:text-orange-400 font-bold text-base transition-colors">
-              {phoneDisplay}
-            </a>
-          </p>
-          <p class="text-xs text-gray-600 mt-1">24h Notdienst — täglich, auch an Feiertagen</p>
-        </address>
+  <div class="relative container-main grid items-center gap-14 pt-20 pb-20 md:pt-28 md:pb-24 lg:grid-cols-[1fr_1fr] lg:gap-10">
+    <div>
+      <h2 class="text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold leading-[1] tracking-[-0.035em]">
+        Speichern Sie uns, bevor Sie uns brauchen.
+      </h2>
+      <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-white/80">
+        Ein Kontaktformular gibt es bei uns nicht. Mit der Nummer im Handy sind Sie im Notfall in Sekunden bei uns —
+        auch nachts, auch an Feiertagen.
+      </p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-3">
+        <a href="/schluesseldienst-schmidt.vcf" download="schluesseldienst-schmidt.vcf" class="btn-sun px-6 py-3.5 text-lg">
+          <Icon name="download" class="h-5 w-5" />
+          Ins Handy speichern
+        </a>
+        <a href={`tel:${phone}`} class="btn-ghost-light px-6 py-3.5 text-lg">
+          <Icon name="phone" class="h-5 w-5" />
+          <span class="tabular-nums">{phoneDisplay}</span>
+        </a>
       </div>
-
-      <!-- Leistungen -->
-      <div>
-        <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wide">Leistungen</h3>
-        <ul class="space-y-2 text-sm">
-          {serviceLinks.map(l => (
-            <li><a href={l.href} class="hover:text-white transition-colors">{l.label}</a></li>
-          ))}
-          <li><a href={allServicesHref} class="hover:text-white transition-colors">{allServicesLabel}</a></li>
-        </ul>
-      </div>
-
-      <!-- Links -->
-      <div>
-        <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wide">Informationen</h3>
-        <ul class="space-y-2 text-sm">
-          <li><a href={faqHref} class="hover:text-white transition-colors">Häufige Fragen</a></li>
-          <li><a href={kontaktHref} class="hover:text-white transition-colors">Kontakt</a></li>
-          <li><a href={citySlug ? `/${citySlug}/impressum` : '/impressum'} class="hover:text-white transition-colors">Impressum</a></li>
-          <li><a href="/datenschutz" class="hover:text-white transition-colors">Datenschutz</a></li>
-        </ul>
-      </div>
-
     </div>
 
-    <div class="border-t border-gray-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-600">
-      <p>&copy; {year} Schlüsseldienst Schmidt. Alle Rechte vorbehalten.</p>
-      <p>IHK-Mitglied · Haftpflichtversichert · Ausgebildete Schlosser</p>
+    <!-- Visitenkarte -->
+    <div class="relative mx-auto w-full max-w-[540px] [perspective:1400px]" aria-hidden="true">
+      <!-- Rückseite einer zweiten Karte -->
+      <div class="bizcard-back absolute inset-0 rounded-[10px] bg-sun shadow-[0_24px_40px_-24px_rgb(0_0_0/0.6)]"></div>
+      <!-- Vorderseite -->
+      <div class="bizcard relative aspect-[85/55] rounded-[10px] text-ink">
+        <div class="absolute inset-0 grid grid-cols-[1fr_auto] gap-x-[5%] p-[6.5%]">
+          <div class="flex min-w-0 flex-col">
+            <div class="flex items-center gap-[4%]">
+              <Logo class="h-[1.6rem] w-[2.8rem] sm:h-8 sm:w-14 shrink-0 bizcard-foil" />
+              <div class="leading-none">
+                <p class="text-[0.6rem] sm:text-xs font-semibold text-gray-600">Schlüsseldienst</p>
+                <p class="mt-0.5 text-[1.35rem] sm:text-[1.85rem] font-extrabold tracking-[-0.03em]">Schmidt</p>
+              </div>
+            </div>
+            <span class="bizcard-line mt-[6%] block h-[2px] w-[38%] rounded-full"></span>
+            <p class="mt-auto text-[0.6rem] sm:text-xs font-semibold text-gray-600">Notdienst, rund um die Uhr</p>
+            <p class="mt-1 text-[1.45rem] sm:text-[2.1rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums">{phoneDisplay}</p>
+            <p class="mt-[5%] text-[0.55rem] sm:text-[0.7rem] leading-snug text-gray-600">
+              Türöffnung, Schlossaustausch, Einbruchschutz,<br class="hidden sm:inline" /> Schließanlagen, Tresoröffnung
+            </p>
+          </div>
+          <div class="flex w-[5.2rem] sm:w-[7.5rem] flex-col items-center justify-between">
+            <span class="rounded-[3px] bg-door px-1.5 py-0.5 text-[0.55rem] sm:text-[0.7rem] font-bold text-white self-end">24/7</span>
+            <div class="w-full">
+              <div class="bizcard-qr w-full rounded-[4px] bg-white p-[8%] ring-1 ring-black/10" set:html={qrCode} />
+              <p class="mt-1.5 text-center text-[0.5rem] sm:text-[0.62rem] font-semibold text-gray-600">Scannen und anrufen</p>
+            </div>
+            <p class="text-center text-[0.5rem] sm:text-[0.62rem] text-gray-500 leading-tight">{city ? `${city} und Umgebung` : 'Essen und ganz NRW'}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Linkleiste -->
+  <div class="relative border-t border-white/15 bg-door-deep/60">
+    <div class="container-main py-8">
+      <nav aria-label="Fußzeile" class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
+          {serviceLinks.map(l => (
+            <li><a href={l.href} class="hover:text-white hover:underline underline-offset-2">{l.label}</a></li>
+          ))}
+          <li><a href={allServicesHref} class="hover:text-white hover:underline underline-offset-2">{allServicesLabel}</a></li>
+        </ul>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
+          <li><a href={faqHref} class="hover:text-white hover:underline underline-offset-2">Häufige Fragen</a></li>
+          <li><a href={kontaktHref} class="hover:text-white hover:underline underline-offset-2">Kontakt</a></li>
+          <li><a href={citySlug ? `/${citySlug}/impressum` : '/impressum'} class="hover:text-white hover:underline underline-offset-2">Impressum</a></li>
+          <li><a href="/datenschutz" class="hover:text-white hover:underline underline-offset-2">Datenschutz</a></li>
+        </ul>
+      </nav>
+      <div class="mt-8 flex flex-col gap-2 pb-16 text-xs text-white/55 sm:flex-row sm:justify-between lg:pb-0">
+        <p>&copy; {year} Schlüsseldienst Schmidt. IHK-Mitglied, haftpflichtversichert, ausgebildete Schlosser.</p>
+        <p>Bar, EC- oder Kreditkarte. Preis immer vor der Anfahrt.</p>
+      </div>
     </div>
   </div>
 </footer>

@@ -1,26 +1,357 @@
 @import "tailwindcss";
 
-:root {
-  --color-primary: #e65c00;
-  --color-primary-dark: #c44f00;
+/* Sofia Sans (SIL OFL), selbst gehostet — keine externe Anfrage, CSP font-src 'self'. */
+@font-face {
+  font-family: "Sofia Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/sofia-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sofia Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/sofia-sans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sofia Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/sofia-sans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sofia Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/sofia-sans-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sofia Sans";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/sofia-sans-800.woff2") format("woff2");
 }
 
-html {
-  scroll-behavior: smooth;
+/*
+ * Designsystem Schlüsseldienst Schmidt (nach dem schmidt24-Entwurf)
+ *
+ * Türblau (#0b3f92) als Markenfläche, Signalgelb (#f2b705) nur für den
+ * Anruf, Tinte (#0e1116) und Weiß. Sofia Sans für alles. Flächen laufen über
+ * die volle Breite, Ecken sind klein (6–8 px). Bildsprache: 3D-Renderings
+ * und echte Fotos — keine Illustrationen. Keine externen Schriften (CSP + DSGVO): Der System-Stack
+ * liefert auf Apple-Geräten SF Pro, sonst Segoe UI Variable bzw. Roboto.
+ *
+ * Die Tailwind-Graustufen werden überschrieben, damit alle Seiten automatisch
+ * die neutrale Apple-Palette erhalten.
+ */
+@theme {
+  --font-display: "Sofia Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Sofia Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Grundflächen */
+  --color-paper: #ffffff;
+  --color-mist: #edf2fa;        /* helles Türblau statt Grau */
+  --color-ink: #0e1116;
+  --color-graphite: #4f5b6e;
+  --color-hairline: #cfd8e6;
+
+  /* Türblau aus den 3D-Renderings (Hero, Klingelbrett-Link). */
+  --color-door: #0b3f92;
+  --color-door-deep: #072a63;
+
+  /* Signatur: Schlüssel-Gelb. Nur als Fläche, Text darauf immer in Tinte. */
+  --color-sun: #f2b705;
+  --color-sun-deep: #ffcb2e;
+
+  /* „Grau“ ist durchgehend leicht blau getönt, damit alle Flächen zur Tür passen. */
+  --color-gray-50: #f2f6fc;
+  --color-gray-100: #e4ebf6;
+  --color-gray-200: #cfd8e6;
+  --color-gray-300: #a9b6ca;
+  --color-gray-400: #7f8ca2;
+  --color-gray-500: #5f6b80;
+  --color-gray-600: #4a5568;
+  --color-gray-700: #343e50;
+  --color-gray-800: #232b3a;
+  --color-gray-900: #141a26;
+  --color-gray-950: #000000;
+
+  /* brand = Türblau. 600 ist der Linkton (#0f47a8, 8:1 auf Weiß). */
+  --color-brand-50: #eef3fb;
+  --color-brand-100: #d8e3f5;
+  --color-brand-200: #b0c6ea;
+  --color-brand-300: #f2b705;
+  --color-brand-400: #f2b705;
+  --color-brand-500: #f2b705;
+  --color-brand-600: #0f47a8;
+  --color-brand-700: #0a2e70;
+  --color-brand-800: #082459;
+  --color-brand-900: #061a40;
+  --color-brand-950: #041029;
+
+  --radius-tile: 0.5rem;
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.btn-primary {
-  @apply bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2.5 px-5 rounded-lg transition-colors duration-200 inline-block text-center text-sm;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    letter-spacing: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+
+  a[href^="tel:"] { font-variant-numeric: tabular-nums; }
 }
 
-.btn-call {
-  @apply bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-8 rounded-xl transition-colors duration-200 inline-flex items-center gap-2 text-xl shadow-md;
+@layer components {
+  .container-main {
+    @apply max-w-[1120px] mx-auto px-5 sm:px-8;
+  }
+
+  /* Überschrift einer Sektion: groß, eng gesetzt, ohne Dekor. */
+  .section-title {
+    @apply font-display text-[2.375rem] md:text-[3.75rem] leading-[1] font-bold text-ink mb-5;
+    letter-spacing: -0.035em;
+  }
+
+  .lede {
+    @apply text-lg md:text-xl text-graphite leading-relaxed;
+  }
+
+  /* Buttons. Primär = Türblau, Anruf auf Blau = Gelb, auf dunklem Grund = Weiß. */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-door text-white text-[0.9375rem] font-semibold px-5 py-2.5;
+    transition: background-color 160ms ease, transform 160ms var(--ease-out-quint);
+  }
+  .btn-primary:hover { background: var(--color-door-deep); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-call {
+    @apply inline-flex items-center gap-2.5 rounded-md bg-door text-white font-semibold text-lg px-7 py-3.5;
+    transition: background-color 160ms ease, transform 160ms var(--ease-out-quint);
+  }
+  .btn-call:hover { background: var(--color-door-deep); }
+  .btn-call:active { transform: scale(0.97); }
+
+  .btn-sun {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-md bg-sun text-ink font-bold;
+    transition: background-color 160ms ease, transform 160ms var(--ease-out-quint);
+  }
+  .btn-sun:hover { background: var(--color-sun-deep); }
+  .btn-sun:active { transform: scale(0.97); }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-md bg-white text-ink font-semibold;
+    transition: background-color 160ms ease, transform 160ms var(--ease-out-quint);
+  }
+  .btn-light:hover { background: #ebebef; }
+  .btn-light:active { transform: scale(0.97); }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md text-white font-semibold border border-white/35;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  .btn-ghost-light:hover { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.6); }
+
+  /* Textlink: Türblau, unterstrichen. */
+  .link-more {
+    @apply inline-flex items-center gap-1 font-semibold text-brand-600 underline decoration-1 underline-offset-[4px];
+    transition: color 160ms ease;
+  }
+  .link-more:hover { color: var(--color-brand-700); }
+  .link-more svg { transition: transform 160ms var(--ease-out-quint); }
+  .link-more:hover svg { transform: translateX(2px); }
+
+  /* Glas-Fläche für Navigation und mobile Anrufleiste. */
+  .glass {
+    background: rgb(255 255 255 / 0.76);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  .glass-dark {
+    background: rgb(29 29 31 / 0.82);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  /* Fließtext-Link: Türblau, unterstrichen. */
+  .prose-link {
+    @apply font-semibold text-brand-600 underline decoration-1 underline-offset-[3px];
+  }
+  .prose-link:hover { color: var(--color-brand-700); }
 }
 
-.section-title {
-  @apply text-2xl md:text-3xl font-bold text-gray-900 mb-4;
+/* Einmaliger, zurückhaltender Auftritt des Hero-Inhalts beim Laden. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter > * {
+    animation: hero-in 700ms var(--ease-out-quint) both;
+  }
+  .hero-enter > *:nth-child(2) { animation-delay: 60ms; }
+  .hero-enter > *:nth-child(3) { animation-delay: 120ms; }
+  .hero-enter > *:nth-child(4) { animation-delay: 180ms; }
+  .hero-enter > *:nth-child(5) { animation-delay: 240ms; }
 }
 
-.container-main {
-  @apply max-w-6xl mx-auto px-5 sm:px-8 lg:px-10;
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
+
+/* FAQ: native <details>, Öffnen weich animiert, wo der Browser es kann. */
+.faq-item summary { list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item .faq-icon { transition: transform 220ms var(--ease-out-quint); }
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 260ms var(--ease-out-quint), content-visibility 260ms allow-discrete;
+  }
+  .faq-item[open]::details-content { block-size: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item::details-content { transition: none; }
+  }
+}
+
+/* Mobile Anrufleiste: eingeblendet, sobald der Hero aus dem Bild ist. */
+.callbar {
+  transform: translateY(calc(100% + 24px));
+  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.callbar.is-visible { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .callbar { transition: none; }
+}
+
+
+
+/* Hero-Anruf: Druckfeedback. */
+.hero-call { transition: transform 160ms var(--ease-out-quint), background-color 160ms ease; }
+.hero-call:hover { background-color: #000; }
+.hero-call:active { transform: scale(0.97); }
+
+/* Regler der Schlüssel-Animation: Tinte als Schiene, gelber Knopf. */
+.keyfilm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  margin: 0;
+  cursor: grab;
+}
+.keyfilm-range:active { cursor: grabbing; }
+.keyfilm-range::-webkit-slider-runnable-track { height: 4px; background: var(--color-ink); border-radius: 2px; }
+.keyfilm-range::-moz-range-track { height: 4px; background: var(--color-ink); border-radius: 2px; }
+.keyfilm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 36px; height: 36px; margin-top: -16px;
+  border-radius: 50%;
+  background: var(--color-sun);
+  border: 4px solid var(--color-ink);
+  transition: transform 160ms var(--ease-out-quint);
+}
+.keyfilm-range:active::-webkit-slider-thumb { transform: scale(1.1); }
+.keyfilm-range::-moz-range-thumb {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--color-sun);
+  border: 4px solid var(--color-ink);
+}
+.keyfilm-range--light::-webkit-slider-runnable-track { background: rgb(255 255 255 / 0.55); }
+.keyfilm-range--light::-moz-range-track { background: rgb(255 255 255 / 0.55); }
+.keyfilm-range--light::-webkit-slider-thumb { border-color: #fff; }
+.keyfilm-range--light::-moz-range-thumb { border-color: #fff; }
+.keyfilm-plug {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 600ms var(--ease-out-quint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .keyfilm-range--light::-webkit-slider-runnable-track { background: rgb(255 255 255 / 0.55); }
+.keyfilm-range--light::-moz-range-track { background: rgb(255 255 255 / 0.55); }
+.keyfilm-range--light::-webkit-slider-thumb { border-color: #fff; }
+.keyfilm-range--light::-moz-range-thumb { border-color: #fff; }
+.keyfilm-plug { transition: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .bell:hover { background-color: #fff6cc; }
+}
+
+/* Leistungskarten: Bild zoomt langsam, Titel färbt sich blau. */
+.service-card img { transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover img { transform: scale(1.035); }
+  .service-card:hover h3 { color: var(--color-brand-600); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card img { transition: none; }
+}
+
+/* Visitenkarte im Footer: Kartonpapier mit feiner Struktur, liegt schräg,
+   richtet sich unter dem Zeiger leicht auf. Die gelbe Rückseite einer
+   zweiten Karte liegt versetzt darunter. */
+.bizcard {
+  background:
+    radial-gradient(120% 140% at 15% 0%, rgb(255 255 255 / 0.9), transparent 60%),
+    repeating-radial-gradient(circle at 30% 40%, rgb(0 0 0 / 0.018) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, #fffdf8, #f3efe6);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.8) inset,
+    0 2px 4px rgb(0 0 0 / 0.18),
+    0 34px 60px -26px rgb(2 16 44 / 0.75);
+  transform: rotate(-5deg) rotateX(8deg) rotateY(-10deg);
+  transition: transform 700ms var(--ease-out-quint);
+}
+.bizcard-back {
+  transform: translate(6%, 7%) rotate(4deg);
+  transition: transform 700ms var(--ease-out-quint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bizcard:hover { transform: rotate(-2deg) rotateX(3deg) rotateY(-4deg) translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bizcard, .bizcard-back { transition: none; }
+}
+
+/* Visitenkarte: Messing-Folienlinie, QR-Code. */
+.bizcard-line { background: linear-gradient(90deg, #a8822f, #f0d79a 45%, #b48a3a); }
+.bizcard-foil { filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.6)) drop-shadow(0 1px 1px rgb(120 85 20 / 0.35)); }
+.bizcard-qr svg { display: block; width: 100%; height: auto; }

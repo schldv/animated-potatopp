@@ -2,12 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import Header from '../components/Header.astro';
-import HeroSection from '../components/HeroSection.astro';
-import TrustBar from '../components/TrustBar.astro';
+import HomeHero from '../components/HomeHero.astro';
+import SituationPicker from '../components/SituationPicker.astro';
+import KeyFilm from '../components/KeyFilm.astro';
+import Doorbell from '../components/Doorbell.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import Reviews from '../components/Reviews.astro';
 import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
 import { CITIES } from '../data/cities';
 import { HERO_IMAGES, heroImageForCity } from '../data/heroImages';
 
@@ -70,48 +73,48 @@ const homepageSchema = {
 
 const faqItems = [
   {
-    question: 'Wie schnell ist der Schlüsseldienst in Essen vor Ort?',
-    answer: 'Im Essener Stadtgebiet trifft unser Monteur häufig innerhalb von unter 15 Minuten bei Ihnen ein. Unser Notdienst ist 24 Stunden täglich, 365 Tage im Jahr erreichbar — auch an Weihnachten, Silvester und allen Feiertagen.',
-  },
-  {
-    question: 'Was soll ich tun, wenn ich ausgesperrt bin?',
-    answer: `Bewahren Sie Ruhe und versuchen Sie nicht, die Tür gewaltsam zu öffnen. Rufen Sie uns an, schildern Sie Ihre Situation und legen Sie einen Lichtbildausweis bereit — wir schicken schnellstmöglich einen Monteur zu Ihnen.`,
-  },
-  {
-    question: 'Kann eine zugefallene Tür beschädigungsfrei geöffnet werden?',
-    answer: 'In den meisten Fällen ja. Unsere Techniker verwenden professionelle Öffnungstechniken, um Türen möglichst beschädigungsfrei zu öffnen. Tür und Schloss bleiben dabei vollständig intakt.',
-  },
-  {
     question: 'Was kostet eine Türöffnung?',
-    answer: 'Die Kosten hängen von der Art der Tür, dem Schloss, dem Zeitpunkt und dem Aufwand ab. Vor Beginn der Arbeiten informieren wir Sie transparent über die voraussichtlichen Kosten.',
+    answer: 'Ab 79 €. Wie viel genau, hängt von Tür, Schloss, Uhrzeit und Aufwand ab. Sie erfahren den Preis am Telefon, bevor wir losfahren.',
   },
   {
-    question: 'Bieten Sie auch Schlossaustausch und Einbruchschutz an?',
-    answer: 'Ja. Neben der Notöffnung tauschen wir Schlösser aus, entfernen abgebrochene Schlüssel, öffnen Tresore und Wertschutzschränke, beraten zu Einbruchschutz und installieren auf Wunsch Sicherheitszylinder, Zusatzschlösser und Schließanlagen.',
+    question: 'Wie schnell sind Sie in Essen da?',
+    answer: 'Im Stadtgebiet oft in unter 15 Minuten, je nach Verkehr und Tageszeit.',
+  },
+  {
+    question: 'Ich bin ausgesperrt. Was mache ich zuerst?',
+    answer: 'Ruhig bleiben, nach einem Ersatzschlüssel fragen und nichts mit Gewalt versuchen. Wenn niemand einen Schlüssel hat, rufen Sie an.',
+  },
+  {
+    question: 'Geht die Tür ohne Schaden auf?',
+    answer: 'In den meisten Fällen ja. Muss das Schloss ersetzt werden, sagen wir das vorher.',
+  },
+  {
+    question: 'Muss ich nachweisen, dass ich dort wohne?',
+    answer: 'Ja, wir öffnen nur für Berechtigte. Liegt der Ausweis in der Wohnung, prüfen wir ihn direkt nach dem Öffnen.',
+  },
+  {
+    question: 'Wie kann ich bezahlen?',
+    answer: 'Bar, mit EC- oder Kreditkarte. Fragen Sie am besten schon beim Anruf, was der Monteur dabeihat.',
+  },
+  {
+    question: 'Kommen Sie auch nachts und an Feiertagen?',
+    answer: 'Ja, an jedem Tag im Jahr und zu jeder Uhrzeit.',
   },
   {
     question: 'Woran erkenne ich einen seriösen Schlüsseldienst?',
-    answer: 'Ein seriöser Schlüsseldienst nennt den Preis immer vor dem Einsatz, öffnet zerstörungsfrei, führt eine Identitätsprüfung durch und stellt eine vollständige Rechnung aus. Vorsicht bei Anbietern, die den Preis erst nach der Arbeit nennen oder Zusatzleistungen aufdrängen.',
+    answer: 'Er nennt den Preis vor der Arbeit, prüft den Ausweis, bohrt nicht ohne Grund und schreibt eine vollständige Rechnung. Vorsicht, wenn sofort ein neues Schloss verkauft werden soll.',
   },
   {
-    question: 'Sind Sie auch nachts, an Feiertagen und am Wochenende erreichbar?',
-    answer: 'Ja. Unser Notdienst ist 24 Stunden täglich, 7 Tage die Woche, 365 Tage im Jahr erreichbar — einschließlich Heiligabend, Neujahr, Ostersonntag und allen gesetzlichen Feiertagen in Nordrhein-Westfalen.',
+    question: 'Tauschen Sie auch Schlösser und machen Einbruchschutz?',
+    answer: 'Ja, vom einzelnen Zylinder über Zusatzschlösser bis zur Schließanlage.',
   },
   {
-    question: 'Muss ich nachweisen, dass ich die Tür öffnen darf?',
-    answer: 'Ja. Wir öffnen Türen ausschließlich für berechtigte Personen. Halten Sie einen gültigen Lichtbildausweis bereit — Personalausweis oder Reisepass. Im Zweifelsfall hilft auch ein Mietvertrag oder eine Stromrechnung.',
+    question: 'Schlüsseldienst, Schlüsselnotdienst, Aufsperrdienst: Was ist der Unterschied?',
+    answer: 'Für Sie keiner. Schlüsselnotdienst heißt rund um die Uhr, Aufsperrdienst sagt man vor allem in Süddeutschland und Österreich.',
   },
   {
-    question: 'Welche Zahlungsmöglichkeiten gibt es?',
-    answer: 'Je nach Einsatz können Sie bequem bar oder mit EC- bzw. Kreditkarte bezahlen. Sie erhalten nach dem Einsatz immer eine vollständige Rechnung.',
-  },
-  {
-    question: 'Was ist der Unterschied zwischen Schlüsseldienst, Schlüsselnotdienst und Aufsperrdienst?',
-    answer: 'Im Alltag meinen alle drei Begriffe dasselbe. "Schlüsseldienst" ist der Oberbegriff für den Fachbetrieb, "Schlüsselnotdienst" betont die Erreichbarkeit rund um die Uhr, und "Aufsperrdienst" ist vor allem im süddeutschen und österreichischen Sprachraum gebräuchlich. Bei uns erreichen Sie alle drei unter derselben Nummer.',
-  },
-  {
-    question: 'In welchen Städten sind Sie tätig?',
-    answer: 'Wir decken Essen und alle Städte im 100km-Umkreis in NRW ab — das gesamte Ruhrgebiet (Dortmund, Bochum, Gelsenkirchen, Duisburg u.v.a.), Düsseldorf, Köln, Wuppertal, Münster und über 70 weitere Städte.',
+    question: 'In welchen Städten sind Sie unterwegs?',
+    answer: 'In Essen, im Ruhrgebiet und in weiteren Städten in NRW. Alle stehen oben auf dem Klingelbrett.',
   },
 ];
 
@@ -132,245 +135,112 @@ const homeHeroImage =
 ---
 
 <BaseLayout title={title} description={description} canonical={siteUrl} schema={homepageSchema} noindex={true}>
-  <EmergencyBanner />
   <Header />
-  <HeroSection
-    city="Essen"
-    subtitle="Ausgesperrt in Essen oder NRW? Wir öffnen Ihre Tür zerstörungsfrei — in unter 15 Minuten. Preise ab 79€."
-    image={homeHeroImage}
-  />
-  <TrustBar />
+  <main>
+  <HomeHero />
+  <SituationPicker />
 
-  <!-- E-E-A-T / Intro -->
-  <section class="py-16 bg-white">
-    <div class="container-main max-w-4xl">
-      <h2 class="section-title">Ihr 24h-Schlüsseldienst in Essen und ganz NRW</h2>
-      <div class="text-gray-700 space-y-4 text-lg leading-relaxed">
-        <p>
-          <strong>Schlüsseldienst Schmidt</strong> ist Ihr Notdienst-Spezialist für Türöffnungen in Essen und im gesamten Ruhrgebiet.
-          Unsere ausgebildeten Schlosser öffnen Wohnungstüren, Haustüren und Bürotüren
-          <strong>zerstörungsfrei</strong> — in der Regel in 2–10 Minuten, ohne jede Beschädigung an Tür oder Schloss.
-        </p>
-        <p>
-          Ob Sie nach einem <strong>Schlüsselnotdienst</strong> suchen, weil die Tür nachts zugefallen ist,
-          oder nach einem <strong>Aufsperrdienst</strong>, weil der Schlüssel verloren ging oder im Schloss
-          abgebrochen ist: Gemeint ist dieselbe Leistung. Wie eine
-          <a href="/leistungen/tueroeffnung" class="text-orange-600 font-semibold hover:underline">professionelle Türöffnung</a>
-          abläuft und was sie kostet, erklären wir Schritt für Schritt.
-        </p>
-        <p>
-          Wir sind im Essener Stadtgebiet <strong>in unter 15 Minuten vor Ort</strong>.
-          Sie erfahren den genauen Preis immer <em>vor</em> dem Einsatz — keine versteckten Gebühren, keine Nachforderungen.
-        </p>
-        <p>
-          Als IHK-Mitglied und gewerblich haftpflichtversicherter Fachbetrieb arbeiten wir nach klaren Standards:
-          Identitätsprüfung vor jedem Einsatz, vollständige Rechnung danach.
-          In über 95% aller Einsätze öffnen wir zerstörungsfrei — Tür und Schloss bleiben intakt.
-        </p>
-      </div>
+  <KeyFilm />
 
-      <!-- KPI-Boxen -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
-        {[
-          { value: '< 15 Min.', label: 'Reaktionszeit Essen' },
-          { value: 'Preis vorab', label: 'Transparente Kosten' },
-          { value: '> 95%', label: 'Zerstörungsfreie Öffnungen' },
-          { value: '24/7', label: '365 Tage erreichbar' },
-        ].map(item => (
-          <div class="text-center bg-orange-50 rounded-xl p-5 border border-orange-100">
-            <div class="text-2xl font-black text-orange-600">{item.value}</div>
-            <div class="text-sm text-gray-600 mt-1">{item.label}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Ausgesperrt-Checkliste -->
-  <section class="py-14 bg-gray-50">
-    <div class="container-main max-w-3xl">
-      <h2 class="section-title">Ausgesperrt? Das sind Ihre nächsten Schritte</h2>
-      <p class="text-gray-600 mb-8 text-lg">Ruhig bleiben — in wenigen Minuten ist alles erledigt. So gehen Sie richtig vor:</p>
-      <ol class="space-y-5">
-        {[
-          {
-            n: '1',
-            title: 'Ersatzschlüssel prüfen',
-            text: 'Gibt es einen Ersatzschlüssel bei Nachbarn, Familie, dem Vermieter oder Hausmeister? Das spart Zeit und Kosten.',
-          },
-          {
-            n: '2',
-            title: 'Seriösen Schlüsseldienst direkt anrufen',
-            text: `Rufen Sie ${phoneDisplay} an — ohne Umweg über Suchmaschinen-Anzeigen, die oft überteuerte Drittanbieter vermitteln.`,
-          },
-          {
-            n: '3',
-            title: 'Ausweis bereithalten',
-            text: 'Legen Sie Personalausweis oder Reisepass bereit. Die Identitätsprüfung ist Pflicht — sie schützt Sie und uns.',
-          },
-          {
-            n: '4',
-            title: 'Preis vor dem Einsatz bestätigen lassen',
-            text: 'Ein seriöser Schlüsseldienst nennt Ihnen den genauen Preis vor Beginn der Arbeit. Lehnen Sie Angebote ab, die erst nach der Öffnung abgerechnet werden.',
-          },
-          {
-            n: '5',
-            title: 'Rechnung nach der Öffnung annehmen',
-            text: 'Sie erhalten eine vollständige Rechnung. Bezahlen Sie erst nach erfolgreicher Öffnung und Erhalt der Quittung.',
-          },
-        ].map(item => (
-          <li class="flex gap-4 items-start">
-            <span class="flex-shrink-0 w-9 h-9 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold text-sm">
-              {item.n}
-            </span>
-            <div>
-              <strong class="text-gray-900 block mb-0.5">{item.title}</strong>
-              <span class="text-gray-600 text-sm leading-relaxed">{item.text}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p class="mt-6 text-sm text-gray-500 bg-amber-50 border border-amber-200 rounded-lg p-4">
-        <strong>Wichtig:</strong> Versuchen Sie nicht, die Tür selbst mit Kreditkarte oder Draht aufzuhebeln — das beschädigt das Schloss und macht eine spätere professionelle Öffnung teurer oder unmöglich.
-      </p>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section class="py-14 bg-white">
+  <!-- Leistungen -->
+  <section class="py-20 md:py-28 bg-paper">
     <div class="container-main">
-      <h2 class="section-title text-center mb-4">Unsere Leistungen</h2>
-      <p class="text-center text-gray-600 mb-8 text-sm">Vom Notfall bis zur Sicherheitslösung — wir sind Ihr Ansprechpartner rund ums Schloss.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+        <h2 class="section-title !mb-0">Alles rund ums Schloss</h2>
+        <a href="/leistungen" class="link-more shrink-0">
+          Alle Leistungen
+          <Icon name="chevron" class="h-4 w-4" />
+        </a>
+      </div>
+      <div class="grid grid-cols-12 gap-x-5 gap-y-12">
         <ServiceCard
-          title="Türöffnung 24h Notdienst"
-          description="Ausgesperrt? Unsere ausgebildeten Schlosser öffnen Wohnungstüren, Haustüren und Bürotüren zerstörungsfrei — in unter 15 Minuten vor Ort."
-          icon="🚪"
+          size="lead"
+          title="Türöffnung"
+          price="Ab 79 €"
+          description="Wohnung, Haus, Büro, Keller, Garage und viele Autos. Gebohrt wird nur, wenn es nicht anders geht, und dann sagen wir es vorher."
           href="/leistungen/tueroeffnung"
         />
         <ServiceCard
-          title="Schlossaustausch & Schlossservice"
-          description="Defektes Schloss, Umzug oder abgebrochener Schlüssel? Wir tauschen Schlösser fachgerecht aus und entfernen Fremdkörper schonend."
-          icon="🔒"
+          size="second"
+          title="Schloss austauschen"
+          description="Nach dem Umzug, bei Defekt oder wenn ein Schlüssel fehlt."
           href="/leistungen/schlossaustausch"
         />
         <ServiceCard
           title="Einbruchschutz"
-          description="Nach einem Einbruch oder zur Vorsorge: Wir beraten zu Sicherheitslösungen und installieren hochwertige Sicherheitszylinder und Zusatzschlösser."
-          icon="🛡️"
+          description="Sicherheitszylinder und Zusatzschlösser, auch als Soforthilfe nach einem Einbruch."
           href="/leistungen/einbruchschutz"
         />
         <ServiceCard
           title="Schließanlagen"
-          description="Für Mehrfamilienhäuser, Unternehmen und Hausverwaltungen: Wir installieren und warten professionelle Schließanlagen."
-          icon="🏢"
+          description="Einbau und Wartung für Mehrfamilienhäuser, Firmen und Hausverwaltungen."
           href="/leistungen/schliessanlagen"
         />
         <ServiceCard
-          title="Tresoröffnung"
-          description="Kombination vergessen, Schlüssel verloren oder Schloss defekt? Wir öffnen Tresore, Safes und Wertschutzschränke fachgerecht — möglichst zerstörungsfrei."
-          icon="🔐"
+          title="Tresor öffnen"
+          description="Kombination vergessen, Schlüssel weg oder Schloss defekt."
           href="/leistungen/tresoroeffnung"
         />
       </div>
-      <p class="text-center mt-8">
-        <a href="/leistungen" class="text-orange-600 font-semibold hover:underline text-sm">Alle Leistungen im Überblick →</a>
-      </p>
     </div>
   </section>
 
-  <!-- HowTo Ablauf (GEO-Signal) -->
-  <section class="py-16 bg-gray-50">
-    <div class="container-main max-w-3xl">
-      <h2 class="section-title text-center mb-10">So läuft ein Notfalleinsatz ab</h2>
-      <div class="space-y-6">
-        {[
-          {
-            step: '1',
-            title: 'Anruf & Preisauskunft',
-            text: `Sie rufen ${phoneDisplay} an. Wir fragen nach Adresse, Türtyp und Schloss und nennen Ihnen sofort den Preis — bevor wir losfahren.`,
-          },
-          {
-            step: '2',
-            title: 'Sofortige Anfahrt',
-            text: 'Der nächstgelegene Techniker fährt sofort zu Ihnen. Durchschnittliche Reaktionszeit im Essener Stadtgebiet: unter 15 Minuten.',
-          },
-          {
-            step: '3',
-            title: 'Identitätsprüfung vor Ort',
-            text: 'Zur Sicherheit aller Beteiligten weisen Sie sich mit einem Lichtbildausweis aus und bestätigen Ihre Berechtigung.',
-          },
-          {
-            step: '4',
-            title: 'Zerstörungsfreie Öffnung (2–10 Min.)',
-            text: 'Mit Picking-Set und Spezialwerkzeug öffnen wir Ihre Tür ohne jede Beschädigung — in der Regel in 2–10 Minuten.',
-          },
-          {
-            step: '5',
-            title: 'Bezahlung & Rechnung',
-            text: 'Sie zahlen den vorher genannten Preis (bar oder EC-Karte) und erhalten eine vollständige Rechnung mit Leistungsbeschreibung.',
-          },
-        ].map(item => (
-          <div class="flex gap-5">
-            <div class="flex-shrink-0 w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center font-black text-xl">
-              {item.step}
-            </div>
-            <div>
-              <h3 class="font-bold text-gray-900 mb-1">{item.title}</h3>
-              <p class="text-gray-600 text-sm leading-relaxed">{item.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="mt-8 text-center">
-        <a href="/leistungen/tueroeffnung" class="text-orange-600 font-semibold hover:underline text-sm">
-          Detaillierten Ablauf, Preise und FAQ zur Türöffnung →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Städte-Übersicht -->
-  <section class="py-16 bg-white" id="einsatzgebiet">
+  <!-- Ablauf als Zeitachse -->
+  <section class="bg-door">
+   <div class="text-white py-20 md:py-28">
     <div class="container-main">
-      <h2 class="section-title text-center mb-4">Einsatzgebiet: {CITIES.length} Städte in NRW</h2>
-      <p class="text-center text-gray-600 mb-10">
-        Wählen Sie Ihre Stadt für lokale Reaktionszeiten und Informationen — oder sehen Sie,
-        <a href="/essen" class="text-orange-600 font-semibold hover:underline">in welchen Essener Stadtteilen wir unterwegs sind</a>.
-      </p>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-        {topCities.map(city => (
-          <a
-            href={`/${city.slug}`}
-            class="bg-white border border-gray-200 rounded-lg p-3 text-center text-sm font-medium text-gray-700 hover:border-orange-400 hover:text-orange-600 transition-colors"
-          >
-            {city.name}
-          </a>
+      <h2 class="section-title !text-white max-w-[16ch]">Zeit kosten nur die Fahrt und die Tür.</h2>
+      <ol class="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+        {[
+          { label: 'Anruf', time: '', text: 'Adresse, Tür, Schloss. Dann nennen wir den Preis.' },
+          { label: 'Anfahrt', time: '<15 Min.', text: 'In Essen im Schnitt. In andere Städte dauert es länger, das sagen wir am Telefon.' },
+          { label: 'Ausweis', time: '', text: 'Liegt er in der Wohnung, zeigen Sie ihn danach.' },
+          { label: 'Öffnung', time: '2–10 Min.', text: 'Mit Picking-Werkzeug statt Bohrer.' },
+          { label: 'Rechnung', time: '', text: 'Der genannte Preis, bar oder mit Karte.' },
+        ].map((step, i) => (
+          <li class="relative pt-6">
+            <span class:list={['absolute inset-x-0 top-0 h-1', step.time ? 'bg-sun' : 'bg-white/25']} aria-hidden="true"></span>
+            <span class="block text-sm text-white/65 tabular-nums">Schritt {i + 1}</span>
+            <h3 class="mt-1 text-xl font-bold tracking-tight">{step.label}</h3>
+            {step.time && (
+              <p class="mt-3 whitespace-nowrap text-[2.5rem] lg:text-[3rem] font-extrabold leading-none tracking-[-0.035em] text-white">{step.time}</p>
+            )}
+            <p class="mt-3 text-[0.9375rem] leading-relaxed text-white/70">{step.text}</p>
+          </li>
         ))}
-      </div>
+      </ol>
+      <a href="/leistungen/tueroeffnung" class="link-more !text-white !decoration-white/40 mt-14 text-[1.0625rem]">
+        Detaillierter Ablauf, Preise und FAQ zur Türöffnung
+        <Icon name="chevron" class="h-4 w-4" />
+      </a>
     </div>
+   </div>
   </section>
+
+  <!-- Städte-Übersicht: ALLE Städte verlinkt (siehe topCities) -->
+  <Doorbell />
 
   <Reviews />
 
-  <FaqAccordion items={faqItems} city="Essen" />
-  <!-- Telefon-CTA -->
-  <section class="py-16 bg-gray-50">
-    <div class="container-main max-w-2xl text-center">
-      <h2 class="section-title">Jetzt anrufen — wir sind sofort erreichbar</h2>
-      <p class="text-gray-600 mb-8 leading-relaxed">
-        Wir arbeiten ohne Kontaktformular: Schildern Sie uns Ihren Fall direkt am Telefon, dann erfahren Sie sofort,
-        wie schnell wir bei Ihnen sind und was der Einsatz kostet — verbindlich, bevor ein Techniker losfährt.
-      </p>
-      <a href={`tel:${phone}`} class="btn-call justify-center inline-flex">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
-        </svg>
-        {phoneDisplay}
-      </a>
-      <p class="mt-4 text-sm text-gray-500">24 Stunden täglich, 365 Tage im Jahr — auch nachts und an Feiertagen</p>
-    </div>
-  </section>
+  <FaqAccordion items={faqItems} city="Essen" title="Bevor Sie anrufen">
+    <figure slot="aside">
+      <img
+        src={`/images/hero/${homeHeroImage.base}-900.webp`}
+        width={900}
+        height={Math.round(900 * homeHeroImage.height / homeHeroImage.width)}
+        alt="Monteur von Schlüsseldienst Schmidt im Einsatz"
+        loading="lazy"
+        decoding="async"
+        class:list={['aspect-[4/5] w-full rounded-md object-cover', homeHeroImage.objectPosition]}
+      />
+      <figcaption class="mt-4 text-[0.9375rem] leading-relaxed text-gray-600 max-w-[36ch]">
+        Unsere Monteure sind ausgebildete Schlosser. Der Betrieb ist IHK-Mitglied und haftpflichtversichert.
+      </figcaption>
+    </figure>
+  </FaqAccordion>
+
+  </main>
 
   <Footer />
+  <EmergencyBanner />
 </BaseLayout>

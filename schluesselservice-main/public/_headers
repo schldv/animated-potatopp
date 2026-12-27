@@ -31,3 +31,7 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   X-DNS-Prefetch-Control: off
+
+/schluesseldienst-schmidt.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="schluesseldienst-schmidt.vcf"

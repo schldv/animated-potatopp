@@ -1,0 +1,15 @@
+---
+/** Hero der Startseite — gemeinsames Tür-Design, siehe DoorHero. */
+import DoorHero from './DoorHero.astro';
+---
+
+<DoorHero
+  size="home"
+  title="Schlüsseldienst Essen."
+  text="Türöffnung ab 79 €. Den genauen Preis nennen wir am Telefon, bevor jemand losfährt."
+  facts={[
+    { value: '< 15 Min.', label: 'vor Ort in Essen' },
+    { value: 'Ab 79 €', label: 'Preis vor der Anfahrt' },
+    { value: '24/7', label: 'auch an Feiertagen' },
+  ]}
+/>

@@ -1,5 +1,12 @@
 ---
+/**
+ * FAQ als native <details>-Liste: ohne JavaScript bedienbar, Inhalte sind
+ * für Crawler immer im HTML. Das FAQPage-Schema kommt ausschließlich aus dem
+ * JSON-LD unten — zusätzliche Microdata würde es doppelt auszeichnen.
+ */
 import { jsonLd } from '../lib/jsonld';
+import Icon from './Icon.astro';
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -8,9 +15,14 @@ export interface FaqItem {
 export interface Props {
   items: FaqItem[];
   city?: string;
+  /** Überschrift. Ohne Angabe: "Häufige Fragen zum Schlüsseldienst <Stadt>". */
+  title?: string;
 }
 
-const { items, city = 'Essen' } = Astro.props;
+const { items, city = 'Essen', title } = Astro.props;
+const heading = title ?? `Häufige Fragen zum Schlüsseldienst ${city}`;
+// Optionaler Inhalt links neben der Liste (z. B. Foto mit Bildunterschrift).
+const hasAside = Astro.slots.has('aside');
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -28,57 +40,27 @@ const faqSchema = {
 
 <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
 
-<section class="py-16 bg-white">
-  <div class="container-main max-w-3xl">
-    <h2 class="section-title text-center mb-10">Häufige Fragen — Schlüsseldienst {city}</h2>
+<section class="py-20 md:py-28 bg-paper">
+  <div class:list={['container-main grid gap-12', hasAside ? 'lg:grid-cols-[0.85fr_1.15fr] lg:gap-20' : 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-16']}>
+    <div>
+      {hasAside ? <div class="lg:sticky lg:top-28"><slot name="aside" /></div> : <h2 class="section-title lg:sticky lg:top-28">{heading}</h2>}
+    </div>
 
-    <div class="space-y-4" itemscope itemtype="https://schema.org/FAQPage">
-      {items.map((item, i) => (
-        <div
-          class="border border-gray-200 rounded-xl overflow-hidden"
-          itemscope
-          itemprop="mainEntity"
-          itemtype="https://schema.org/Question"
-        >
-          <button
-            class="w-full text-left px-6 py-5 font-semibold text-gray-900 flex justify-between items-center hover:bg-gray-50 transition-colors faq-toggle"
-            aria-expanded="false"
-            aria-controls={`faq-answer-${i}`}
-            id={`faq-btn-${i}`}
-          >
-            <span itemprop="name">{item.question}</span>
-            <svg class="h-5 w-5 text-orange-600 flex-shrink-0 transition-transform faq-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div
-            id={`faq-answer-${i}`}
-            class="px-6 pb-5 text-gray-600 text-sm leading-relaxed hidden"
-            itemscope
-            itemprop="acceptedAnswer"
-            itemtype="https://schema.org/Answer"
-            role="region"
-            aria-labelledby={`faq-btn-${i}`}
-          >
-            <div itemprop="text">{item.answer}</div>
-          </div>
-        </div>
-      ))}
+    <div>
+      {hasAside && <h2 class="section-title mb-8">{heading}</h2>}
+      <div class="border-t border-ink">
+        {items.map((item, i) => (
+          <details class="faq-item group border-b border-black/15" open={hasAside && i === 0}>
+            <summary class="flex cursor-pointer items-center justify-between gap-6 py-5 text-[1.0625rem] md:text-lg font-bold tracking-tight text-ink hover:text-brand-600 transition-colors">
+              <span>{item.question}</span>
+              <Icon name="plus" class="faq-icon h-5 w-5 shrink-0" />
+            </summary>
+            <div class="pb-6 pr-10 text-gray-600 text-[1.0625rem] leading-relaxed max-w-[62ch]">
+              {item.answer}
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 </section>
-
-<script>
-  document.querySelectorAll('.faq-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      const answerId = btn.getAttribute('aria-controls');
-      const answer = document.getElementById(answerId!);
-      const icon = btn.querySelector('.faq-icon') as HTMLElement;
-
-      btn.setAttribute('aria-expanded', String(!expanded));
-      answer?.classList.toggle('hidden', expanded);
-      icon?.style.setProperty('transform', expanded ? '' : 'rotate(180deg)');
-    });
-  });
-</script>

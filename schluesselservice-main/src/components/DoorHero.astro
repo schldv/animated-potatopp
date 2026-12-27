@@ -1,0 +1,147 @@
+---
+/**
+ * Hero aller Seiten: blaue Haustür, im Schloss steckt der Schmidt-Schlüssel
+ * (3D-Rendering aus dem schmidt24-Entwurf). Der Text steht links auf der
+ * ruhigen blauen Türfläche — Weiß auf Türblau ~9:1, keine Abdunklung nötig.
+ * Auf dem Handy steht der Text über dem Bild, das Bild läuft oben weich aus.
+ *
+ * Startseite (HomeHero), Stadtseiten (HeroSection) und alle Unterseiten
+ * nutzen diese Komponente. Über `visual` bekommt eine Seite ihr eigenes
+ * Objekt (Rendering oder echtes Foto) statt der Tür: Es sitzt rechts und
+ * läuft nach links weich in das Türblau aus, der Text bleibt auf reinem Blau.
+ */
+export interface Fact { value: string; label: string }
+export interface HeroVisual {
+  src: string;
+  srcset?: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Tailwind-Klasse für den Bildausschnitt, z. B. object-[50%_40%]. */
+  position?: string;
+}
+
+interface Props {
+  /** Inhalt der H1 (seitenspezifisch, SEO). */
+  title: string;
+  /** Zweite Zeile in gleicher Größe, kein Teil der H1. */
+  subline?: string;
+  /** Kurzer Text neben dem Anruf-Button. */
+  text?: string;
+  /** Kleiner Hinweis unter dem Text. */
+  note?: string;
+  facts?: Fact[];
+  /** Für das aria-label des Anruf-Buttons. */
+  city?: string;
+  /** 'home' = volle Höhe und größte Schrift, 'page' = etwas kompakter. */
+  size?: 'home' | 'page';
+  /** Eigenes Objekt statt der Tür mit dem Schmidt-Schlüssel. */
+  visual?: HeroVisual;
+}
+
+const {
+  title,
+  subline = 'Auch nachts um drei.',
+  text,
+  note,
+  facts = [
+    { value: '< 15 Min.', label: 'vor Ort in Essen' },
+    { value: 'Preis vorab', label: 'vor der Anfahrt' },
+    { value: '24/7', label: 'auch an Feiertagen' },
+  ],
+  city = 'Essen',
+  size = 'page',
+  visual,
+} = Astro.props;
+// Mit eigenem Objekt steht der Text schmaler, damit er nie über dem Bild liegt.
+const narrow = Boolean(visual);
+const textWidth = narrow ? 'md:max-w-[26rem] lg:max-w-[32rem]' : 'md:max-w-[40rem] lg:max-w-[46rem]';
+
+const phone = '+49 155 11447266';
+const phoneDisplay = '0155 11447266';
+
+const TYPE = {
+  home: 'text-[2.75rem] sm:text-[4rem] lg:text-[4.75rem]',
+  page: 'text-[2.5rem] sm:text-[3.5rem] lg:text-[4.25rem]',
+} as const;
+---
+
+<section data-hero class="bg-door">
+  <div class="relative overflow-hidden bg-door text-white">
+    <!-- Mit Foto steht alles im Textfluss: Der Anruf-Block kann die Überschrift
+         bei keiner Bildschirmhöhe überdecken. Ohne Foto (Tür) bleibt er unten. -->
+    <div class:list={['relative z-10 container-main flex flex-col', narrow ? 'md:pt-24 md:pb-10' : ['md:pb-44', size === 'home' ? 'md:min-h-[min(86svh,780px)]' : 'md:min-h-[min(78svh,680px)]']]}>
+      <div class:list={['hero-enter pt-12 md:pt-0 md:my-auto', textWidth]}>
+        <h1 class:list={[TYPE[size], 'font-extrabold leading-[0.95] tracking-[-0.035em]']}>
+          {title}
+        </h1>
+        {subline && (
+          <p class:list={[TYPE[size], 'font-extrabold leading-[0.95] tracking-[-0.035em] text-white']}>
+            {subline}
+          </p>
+        )}
+      </div>
+    </div>
+
+    {visual ? (
+      <img
+        src={visual.src}
+        srcset={visual.srcset}
+        sizes="(min-width: 768px) 58vw, 100vw"
+        width={visual.width}
+        height={visual.height}
+        alt={visual.alt}
+        class:list={[
+          'hero-zoom block w-full h-[340px] -mt-10 object-cover [mask-image:linear-gradient(transparent,#000_30%)]',
+          'md:absolute md:inset-y-0 md:right-0 md:mt-0 md:h-full md:w-[58%] md:[mask-image:linear-gradient(to_right,transparent,#000_42%)]',
+          visual.position ?? 'object-center',
+        ]}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    ) : (
+    <picture>
+        <source media="(max-width: 767px)" srcset="/images/schmidt24/hero-tuer-schluessel-mobil.jpg" width="900" height="1300" />
+        <img
+          src="/images/schmidt24/hero-tuer-schluessel.jpg"
+          width="2200"
+          height="1300"
+          alt="Blaue Haustür mit Edelstahlbeschlag, im Schloss steckt ein Schlüssel mit der Gravur Schmidt"
+          class="hero-zoom block w-full h-[380px] -mt-16 object-cover object-[100%_62%] [mask-image:linear-gradient(transparent,#000_28%)] md:absolute md:inset-0 md:mt-0 md:h-full md:object-[78%_50%] md:[mask-image:none]"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    )}
+
+    <div class:list={['relative z-10 container-main', !narrow && 'md:absolute md:inset-x-0 md:bottom-0']}>
+      <div class:list={['flex flex-col gap-5 pb-8', !narrow && 'sm:flex-row sm:items-center sm:gap-8']}>
+        <a
+          href={`tel:${phone}`}
+          class="inline-flex flex-col self-start rounded-md bg-sun px-6 py-3 text-ink shadow-[0_14px_30px_-16px_rgb(0_0_0/0.7)] transition-colors hover:bg-sun-deep active:scale-[0.98]"
+          aria-label={`Schlüsseldienst ${city} jetzt anrufen: ${phoneDisplay}`}
+        >
+          <span class="text-sm font-semibold">Jetzt anrufen</span>
+          <span class="text-[1.875rem] font-extrabold leading-tight tracking-[-0.02em] tabular-nums">{phoneDisplay}</span>
+        </a>
+        {(text || note) && (
+          <div class="max-w-[24rem] text-[0.9375rem] leading-relaxed text-white/85">
+            {text && <p>{text}</p>}
+            {note && <p class="mt-1 text-sm text-white/65">{note}</p>}
+          </div>
+        )}
+      </div>
+      <dl class:list={['grid grid-cols-3 border-t border-white/20 py-6', narrow ? 'md:max-w-[50%]' : 'md:max-w-[62%]']}>
+        {facts.map((f, i) => (
+          <div class:list={['flex flex-col-reverse', i > 0 && 'pl-4 sm:pl-8 border-l border-white/20']}>
+            <dt class="text-xs sm:text-sm text-white/65 mt-1">{f.label}</dt>
+            <dd class="text-lg sm:text-2xl font-extrabold leading-none tracking-[-0.02em]">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+

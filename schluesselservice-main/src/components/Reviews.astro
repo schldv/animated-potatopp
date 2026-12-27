@@ -59,17 +59,17 @@ const fmt = (iso: string) =>
     */}
     <script type="application/ld+json" set:html={jsonLd(reviewSchema)} />
 
-    <section class="py-16 bg-white">
-      <div class="container-main max-w-5xl">
-        <h2 class="section-title text-center mb-3">{heading}</h2>
+    <section class="py-20 md:py-28 bg-paper">
+      <div class="container-main">
+        <h2 class="section-title mb-3">{heading}</h2>
 
         {AGGREGATE && (
-          <p class="text-center text-gray-600 text-sm mb-10">
+          <p class="text-graphite mb-10">
             {AGGREGATE.ratingValue.toString().replace('.', ',')} von 5 Sternen aus {AGGREGATE.reviewCount} Bewertungen bei {AGGREGATE.source}
             {AGGREGATE.url && (
               <>
                 {' · '}
-                <a href={AGGREGATE.url} rel="noopener noreferrer" class="text-orange-600 font-semibold hover:underline">
+                <a href={AGGREGATE.url} rel="noopener noreferrer" class="link-more">
                   alle ansehen
                 </a>
               </>
@@ -77,15 +77,15 @@ const fmt = (iso: string) =>
           </p>
         )}
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {shown.map(r => (
-            <figure class="bg-white rounded-xl border border-gray-200 p-6 flex flex-col">
+            <figure class="bg-white rounded-[var(--radius-tile)] ring-1 ring-black/[0.06] p-7 flex flex-col">
               <div class="flex items-center gap-1 mb-3" aria-label={`${r.rating} von 5 Sternen`}>
                 {[1, 2, 3, 4, 5].map(n => (
-                  <span class={n <= r.rating ? 'text-orange-500' : 'text-gray-300'}>★</span>
+                  <span class={n <= r.rating ? 'text-brand-500' : 'text-gray-200'}>★</span>
                 ))}
               </div>
-              <blockquote class="text-gray-700 text-sm leading-relaxed flex-1">{r.text}</blockquote>
+              <blockquote class="text-ink leading-relaxed flex-1">{r.text}</blockquote>
               <figcaption class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
                 <span class="font-semibold text-gray-900">{r.author}</span>
                 {r.citySlug && <span> · {r.citySlug}</span>}
@@ -93,7 +93,7 @@ const fmt = (iso: string) =>
                 <span class="block mt-0.5">
                   Quelle:{' '}
                   {r.sourceUrl
-                    ? <a href={r.sourceUrl} rel="noopener noreferrer" class="text-orange-600 hover:underline">{r.source}</a>
+                    ? <a href={r.sourceUrl} rel="noopener noreferrer" class="text-brand-600 hover:underline">{r.source}</a>
                     : r.source}
                 </span>
               </figcaption>

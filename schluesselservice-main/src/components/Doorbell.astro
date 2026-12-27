@@ -1,0 +1,88 @@
+---
+/**
+ * „Wo sollen wir klingeln?“ — alle Städte als Klingelschilder auf einem
+ * Messing-Klingelbrett (passt zu Schloss und Schlüssel), mit Suchfeld. Jede Stadt verlinkt ihre Stadtseite.
+ *
+ * ⚠️ ALLE Städte bleiben im HTML verlinkt (siehe Kommentar in index.astro):
+ * Die Suche blendet nur aus, sie entfernt keine Links. Ohne JavaScript ist
+ * das Suchfeld ausgeblendet und das ganze Brett sichtbar.
+ */
+import { CITIES } from '../data/cities';
+
+const phone = '+49 155 11447266';
+const phoneDisplay = '0155 11447266';
+// Für die Suche: Umlaute vereinheitlichen, damit „Mulheim“ und „Muelheim“ Mülheim finden.
+const norm = (s: string) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+---
+
+<section class="py-20 md:py-28 bg-mist" id="einsatzgebiet" data-doorbell>
+  <div class="container-main">
+    <div class="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-end mb-10">
+      <div>
+        <h2 class="section-title">Wo sollen wir klingeln?</h2>
+        <p class="lede">
+          {CITIES.length} Städte in NRW. Für Essen gibt es auch eine
+          <a href="/essen" class="prose-link">Übersicht der Stadtteile</a>.
+        </p>
+      </div>
+      <div class="doorbell-search hidden">
+        <label for="stadt-suche" class="block text-sm font-semibold mb-2">Stadt suchen</label>
+        <input
+          id="stadt-suche"
+          type="search"
+          autocomplete="off"
+          enterkeyhint="search"
+          placeholder="z. B. Bochum"
+          class="w-full rounded-none border-b-[3px] border-ink bg-white px-4 py-3.5 text-lg text-ink placeholder:text-gray-400 outline-none focus:border-brand-600 transition-colors"
+        />
+      </div>
+    </div>
+
+    <div class="rounded-lg bg-[linear-gradient(160deg,#e8c879_0%,#c99c45_45%,#a87d2f_100%)] p-3 sm:p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.55),inset_0_-1px_0_rgb(0_0_0/0.2),0_24px_48px_-28px_rgb(11_63_146/0.55)]">
+      <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-2.5">
+        {CITIES.map(city => (
+          <li data-name={norm(city.name)}>
+            <a
+              href={`/${city.slug}`}
+              class="bell group flex h-full items-center justify-between gap-2 rounded-[4px] bg-[#fffdf6] px-3.5 py-3 text-[0.9375rem] font-semibold leading-tight text-ink shadow-[inset_0_-1px_0_rgb(120_85_20/0.15),0_1px_2px_rgb(80_55_10/0.35)] transition-colors duration-150"
+            >
+              <span class="min-w-0 hyphens-auto">{city.name}</span>
+              <span class="h-5 w-5 shrink-0 rounded-full bg-gradient-to-b from-[#f6e2a6] to-[#b88f3e] shadow-[inset_0_1px_1px_rgb(255_255_255/0.8),0_1px_2px_rgb(80_55_10/0.4)] transition-colors duration-150 group-hover:from-sun group-hover:to-sun-deep" aria-hidden="true"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="doorbell-empty hidden rounded-[4px] bg-[#fffdf6] px-5 py-6 text-center text-ink">
+        Nicht auf der Liste. Rufen Sie kurz an und fragen Sie nach:
+        <a href={`tel:${phone}`} class="prose-link whitespace-nowrap">{phoneDisplay}</a>
+      </p>
+    </div>
+    <p class="doorbell-count sr-only" aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-doorbell]').forEach((root) => {
+    const wrap = root.querySelector<HTMLElement>('.doorbell-search');
+    const input = root.querySelector<HTMLInputElement>('#stadt-suche');
+    const items = [...root.querySelectorAll<HTMLElement>('li[data-name]')];
+    const empty = root.querySelector<HTMLElement>('.doorbell-empty');
+    const count = root.querySelector<HTMLElement>('.doorbell-count');
+    if (!wrap || !input) return;
+    wrap.classList.remove('hidden');
+
+    const norm = (s: string) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').trim();
+
+    input.addEventListener('input', () => {
+      const q = norm(input.value);
+      let n = 0;
+      items.forEach((li) => {
+        const hit = li.dataset.name!.includes(q);
+        li.hidden = !hit;
+        if (hit) n++;
+      });
+      empty?.classList.toggle('hidden', n > 0);
+      if (count) count.textContent = q ? `${n} ${n === 1 ? 'Stadt' : 'Städte'} gefunden` : '';
+    });
+  });
+</script>

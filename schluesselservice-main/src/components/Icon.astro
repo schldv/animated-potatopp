@@ -1,0 +1,51 @@
+---
+/**
+ * Linien-Icons in einheitlicher Strichstärke (1.6) auf 24er Raster.
+ * Ersetzt die früheren Emojis, die je nach Betriebssystem anders aussahen.
+ */
+type IconName = 'phone' | 'chevron' | 'door' | 'cylinder' | 'shield' | 'building' | 'safe' | 'key' | 'check' | 'plus' | 'menu' | 'close' | 'id' | 'receipt' | 'clock' | 'pin' | 'download' | 'phone-fill';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = 'h-5 w-5' } = Astro.props;
+// Gefüllte Varianten (Endung -fill) werden flächig statt als Linie gezeichnet.
+const filled = name.endsWith('-fill');
+
+const PATHS: Record<IconName, string> = {
+  phone: 'M5.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 7 7l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2Z',
+  chevron: 'm9 6 6 6-6 6',
+  door: 'M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21M3 21h18M15 12.5v.01',
+  cylinder: 'M8 4.5a4 4 0 0 1 8 0V10a4 4 0 0 1-8 0V4.5ZM12 14v6.5M10 17.5h4M12 6v3',
+  shield: 'M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Zm-3 9 2 2 4-4',
+  building: 'M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M15 9h3a2 2 0 0 1 2 2v10M2.5 21h19M8 7h3M8 11h3M8 15h3',
+  safe: 'M4.5 3.5h15a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1ZM6 19.5V21M18 19.5V21M12 8.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 8.5V7M15 11.5h1.5',
+  key: 'M14.5 4a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM10.6 13.4 3.5 20.5M6 18l2 2M8.5 15.5l1.5 1.5M16 8.5v.01',
+  check: 'm5 12.5 4.5 4.5L19 7.5',
+  plus: 'M12 5v14M5 12h14',
+  menu: 'M4 8h16M4 16h16',
+  close: 'M6 6l12 12M18 6 6 18',
+  id: 'M3.5 5.5h17a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1ZM9 10.5a1.75 1.75 0 1 0 0 .01M6 15.5c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10h4M14.5 13.5h3',
+  receipt: 'M6 3h12v18l-2.5-1.5L13 21l-2.5-1.5L8 21l-2-1.2V3ZM9 8h6M9 12h6M9 16h3',
+  clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7.5V12l3 2',
+  pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11ZM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z',
+  download: 'M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14',
+  'phone-fill': 'M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z',
+};
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill={filled ? 'currentColor' : 'none'}
+  stroke={filled ? 'none' : 'currentColor'}
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  <path d={PATHS[name]} />
+</svg>

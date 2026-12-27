@@ -1,0 +1,119 @@
+---
+/**
+ * „Was ist los?“ — der Besucher wählt seine Lage und bekommt genau die
+ * Hinweise, die er vor dem Anruf braucht. Inhalte aus dem schmidt24-Entwurf.
+ *
+ * Ohne JavaScript stehen alle Fälle untereinander (nichts geht verloren,
+ * Crawler sehen alles). Mit JavaScript wird daraus eine Tab-Auswahl nach dem
+ * WAI-ARIA-Tabs-Muster (Pfeiltasten, Pos1/Ende).
+ */
+import Icon from './Icon.astro';
+
+const phone = '+49 155 11447266';
+const phoneDisplay = '0155 11447266';
+
+const FAELLE = [
+  { name: 'Tür ist zugefallen', zuerst: 'Hat jemand einen Ersatzschlüssel? Nachbarn, Familie, Vermieter oder Hausmeister. Dann brauchen Sie uns nicht. Bitte nicht mit Karte oder Draht hebeln, das beschädigt das Schloss.', sagen: 'Adresse und Etage, Wohnungs- oder Haustür, und dass nicht abgeschlossen ist.', zeigen: 'Personalausweis oder Reisepass', preis: 'Ab 79 €, der genaue Preis steht vor der Anfahrt fest.', link: '/leistungen/tueroeffnung', t: 'Mehr zur Türöffnung' },
+  { name: 'Schlüssel ist weg', zuerst: 'Fragen Sie zuerst nach einem Ersatzschlüssel. Wurde der Schlüssel gestohlen, sollte nach dem Öffnen auch das Schloss gewechselt werden.', sagen: 'Adresse und Etage, ob abgeschlossen ist und ob Sie ein neues Schloss brauchen.', zeigen: 'Personalausweis oder Reisepass', preis: 'Öffnung ab 79 €. Ein neues Schloss kommt nur auf Ihren Wunsch dazu.', link: '/leistungen/schlossaustausch', t: 'Mehr zum Schlossaustausch' },
+  { name: 'Schlüssel ist abgebrochen', zuerst: 'Lassen Sie den Rest im Schloss stecken. Wir ziehen ihn mit Spezialwerkzeug und prüfen danach, ob das Schloss noch läuft.', sagen: 'Ob die Tür offen oder zu ist und wie viel vom Schlüssel noch herausschaut.', zeigen: 'Ausweis und den abgebrochenen Teil', preis: 'Nennen wir am Telefon, vor der Anfahrt.', link: '/leistungen/schlossaustausch', t: 'Mehr zum Schlossservice' },
+  { name: 'Schlüssel liegt im Auto', warnung: 'Kind oder Tier im Auto? Sofort 112 anrufen, nicht auf uns warten.', zuerst: 'Viele Autos mit mechanischem Schloss bekommen wir ohne Schaden auf. Bei Keyless-Systemen geht es nicht immer, das sagen wir gleich am Telefon.', sagen: 'Hersteller, Modell, Baujahr und wo der Wagen steht.', zeigen: 'Fahrzeugschein oder anderer Eigentumsnachweis', preis: 'Nennen wir am Telefon, vor der Anfahrt.', link: '/leistungen/tueroeffnung', t: 'Mehr zur Autoöffnung' },
+  { name: 'Tresor geht nicht auf', zuerst: 'Suchen Sie Hersteller und Modell heraus, vom Schild am Tresor oder aus dem Kaufbeleg. Davon hängt ab, ob und wie wir ihn öffnen können.', sagen: 'Hersteller, Modell und ob Code, Schlüssel oder Schloss das Problem ist.', zeigen: 'Ausweis', preis: 'Nennen wir am Telefon, vor der Anfahrt.', link: '/leistungen/tresoroeffnung', t: 'Mehr zur Tresoröffnung' },
+  { name: 'Es wurde eingebrochen', warnung: 'Zuerst die Polizei rufen: 110. Nichts anfassen, bis die Spuren gesichert sind.', zuerst: 'Danach sichern wir Tür und Schloss, damit Sie wieder abschließen können.', sagen: 'Adresse, welche Tür beschädigt ist und ob sie noch schließt.', zeigen: 'Ausweis', preis: 'Nennen wir am Telefon, vor der Anfahrt.', link: '/leistungen/einbruchschutz', t: 'Mehr zum Einbruchschutz' },
+];
+---
+
+<section class="py-20 md:py-28 bg-paper" data-situations>
+  <div class="container-main grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <div>
+      <h2 class="text-base font-bold text-ink mb-5" id="situation-heading">Was ist los?</h2>
+      <div role="tablist" aria-labelledby="situation-heading" aria-orientation="vertical" class="situation-list hidden flex-col items-start">
+        {FAELLE.map((f, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`fall-tab-${i}`}
+            aria-controls={`fall-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="situation-tab text-left text-[1.875rem] sm:text-[2.5rem] lg:text-[2.875rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#868e95] hover:text-gray-600 aria-selected:text-ink transition-colors duration-200"
+          >
+            {f.name}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="space-y-6 situation-panels">
+      {FAELLE.map((f, i) => (
+        <div role="tabpanel" id={`fall-panel-${i}`} aria-labelledby={`fall-tab-${i}`} class="situation-panel rounded-lg bg-mist p-6 md:p-8" data-index={i}>
+          <h3 class="situation-nojs-title font-display text-2xl font-bold tracking-tight mb-4">{f.name}</h3>
+          {f.warnung && (
+            <p class="mb-5 rounded-md border-l-4 border-[#c62828] bg-[#fdecea] px-5 py-4 font-bold text-[#7f1d1d]">{f.warnung}</p>
+          )}
+          <p class="text-lg leading-relaxed text-ink">{f.zuerst}</p>
+          <dl class="mt-6 divide-y divide-black/10 border-y border-black/10">
+            <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+              <dt class="text-sm font-semibold">Am Telefon sagen</dt>
+              <dd class="text-gray-600">{f.sagen}</dd>
+            </div>
+            <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+              <dt class="text-sm font-semibold">Bereithalten</dt>
+              <dd class="text-gray-600">{f.zeigen}</dd>
+            </div>
+            <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+              <dt class="text-sm font-semibold">Preis</dt>
+              <dd class="text-gray-600">{f.preis}</dd>
+            </div>
+          </dl>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href={`tel:${phone}`} class="btn-sun px-6 py-3 text-[1.0625rem]">
+              <Icon name="phone" class="h-5 w-5" />
+              {phoneDisplay}
+            </a>
+            <a href={f.link} class="link-more">
+              {f.t}
+              <Icon name="chevron" class="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-situations]').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('.situation-list');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.situation-tab')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.situation-panel')];
+    if (!list || !tabs.length) return;
+
+    // Erst mit JavaScript wird aus der Liste eine Auswahl.
+    list.classList.remove('hidden');
+    list.classList.add('flex');
+    root.querySelectorAll('.situation-nojs-title').forEach((el) => el.classList.add('sr-only'));
+
+    function select(i: number, focus = false) {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const next = { ArrowDown: i === last ? 0 : i + 1, ArrowRight: i === last ? 0 : i + 1, ArrowUp: i === 0 ? last : i - 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+
+    select(0);
+  });
+</script>
