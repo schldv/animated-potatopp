@@ -1,0 +1,30 @@
+---
+/** „Passende Ratgeber“: interne Links von Leistungs- und Stadtseiten in den Ratgeber. */
+import Icon from './Icon.astro';
+import { ARTICLES, GUIDES_FOR } from '../data/ratgeber';
+
+interface Props { topic: string; city?: string }
+const { topic, city } = Astro.props;
+const items = (GUIDES_FOR[topic] ?? []).map(slug => ARTICLES.find(a => a.slug === slug)).filter(Boolean) as typeof ARTICLES;
+---
+
+{items.length > 0 && (
+  <section class="py-16 md:py-20 bg-mist">
+    <div class="container-main">
+      <h2 class="section-title">Passende Ratgeber{city ? ` für ${city}` : ''}</h2>
+      <ul class="mt-8 grid gap-x-8 md:grid-cols-2 border-t border-ink">
+        {items.map(a => (
+          <li class="border-b border-black/15">
+            <a href={`/ratgeber/${a.slug}`} class="group flex items-start justify-between gap-6 py-5">
+              <span>
+                <span class="block text-lg md:text-xl font-extrabold tracking-tight text-ink group-hover:text-brand-600 transition-colors">{a.h1}</span>
+                <span class="mt-1.5 block text-[0.9375rem] text-gray-600 leading-relaxed">{a.kurz.split('. ')[0]}.</span>
+              </span>
+              <Icon name="chevron" class="mt-1.5 h-5 w-5 shrink-0 text-brand-600 transition-transform group-hover:translate-x-1" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

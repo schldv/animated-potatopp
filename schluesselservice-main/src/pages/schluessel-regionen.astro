@@ -15,7 +15,7 @@ const regions = [...new Set(CITIES.map(c => c.region))];
 const noindex = true;
 ---
 
-<BaseLayout title={title} description={description} canonical={`${siteUrl}/schluessel-regionen`} noindex={noindex}>
+<BaseLayout heroPreload={[]} title={title} description={description} canonical={`${siteUrl}/schluessel-regionen`} noindex={noindex}>
   <EmergencyBanner />
   <Header />
 

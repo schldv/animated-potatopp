@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import HeroSection from '../components/HeroSection.astro';
@@ -260,6 +261,8 @@ const cityImage = heroImageForCity(cityData.slug);
   </section>
 
   <Reviews citySlug={cityData.slug} city={cityData.name} />
+
+  <RelatedGuides topic="stadt" city={cityData.name} />
 
   <FaqAccordion items={faqItems} city={cityData.name} />
 

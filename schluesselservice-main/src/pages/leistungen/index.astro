@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_URL } from '../../lib/site';
 import EmergencyBanner from '../../components/EmergencyBanner.astro';
-import { serviceHeroVisual, PAGE_HERO_VISUALS } from '../../data/serviceImages';
+import { serviceHeroVisual, PAGE_HERO_VISUALS, heroPreloadFor } from '../../data/serviceImages';
 import DoorHero from '../../components/DoorHero.astro';
 import Header from '../../components/Header.astro';
 import Icon from '../../components/Icon.astro';
@@ -51,7 +51,7 @@ const itemListSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} canonical={pageUrl} schema={itemListSchema}>
+<BaseLayout heroPreload={heroPreloadFor(PAGE_HERO_VISUALS.leistungen)} title={title} description={description} canonical={pageUrl} schema={itemListSchema}>
   <script type="application/ld+json" slot="head" set:html={jsonLd(breadcrumbSchema)} />
   <EmergencyBanner />
   <Header />

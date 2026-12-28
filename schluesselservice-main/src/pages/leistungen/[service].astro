@@ -2,10 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_URL } from '../../lib/site';
 import EmergencyBanner from '../../components/EmergencyBanner.astro';
-import { serviceHeroVisual, serviceIntroImage, PAGE_HERO_VISUALS } from '../../data/serviceImages';
+import { serviceHeroVisual, serviceIntroImage, PAGE_HERO_VISUALS, heroPreloadFor } from '../../data/serviceImages';
 import DoorHero from '../../components/DoorHero.astro';
 import { SERVICE_IMAGES } from '../../data/serviceImages';
 import ServiceCard from '../../components/ServiceCard.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
 import Header from '../../components/Header.astro';
 import Icon from '../../components/Icon.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
@@ -75,7 +76,7 @@ const related = [
 const introImg = serviceIntroImage(service.slug, service.heroImage);
 ---
 
-<BaseLayout title={title} description={service.description} canonical={pageUrl} schema={serviceSchema}>
+<BaseLayout heroPreload={heroPreloadFor(serviceHeroVisual(service.slug))} title={title} description={service.description} canonical={pageUrl} schema={serviceSchema}>
   <script type="application/ld+json" slot="head" set:html={jsonLd(breadcrumbSchema)} />
   <EmergencyBanner />
   <Header />
@@ -168,6 +169,8 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
       </div>
     </div>
   </section>
+
+  <RelatedGuides topic={service.slug} />
 
   <FaqAccordion items={service.faq} city="Essen" />
 

@@ -21,7 +21,7 @@ const title = `Impressum | Schlüsseldienst Schmidt – ${cityData.name}`;
 const description = `Impressum und Pflichtangaben gemäß §5 TMG der Schlüsseldienst Schmidt, ${cityData.name}.`;
 ---
 
-<BaseLayout title={title} description={description} canonical={`${siteUrl}/${cityData.slug}/impressum`} city={cityData.name} noindex={true}>
+<BaseLayout heroPreload={[]} title={title} description={description} canonical={`${siteUrl}/${cityData.slug}/impressum`} city={cityData.name} noindex={true}>
   <EmergencyBanner city={cityData.name} />
   <Header city={cityData.name} citySlug={cityData.slug} />
 

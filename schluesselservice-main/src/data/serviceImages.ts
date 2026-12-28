@@ -93,3 +93,17 @@ export const PAGE_HERO_VISUALS = {
   kontakt: photo('schluesseldienst-schmidt-notdienst-servicefahrzeug', 'Monteur von Schlüsseldienst Schmidt mit Werkzeugkoffer am Servicefahrzeug', 'object-[38%_25%]'),
   faq: photo('schluesseldienst-schmidt-tueroeffnung-im-einsatz', 'Türöffnung durch einen Techniker von Schlüsseldienst Schmidt', 'object-[70%_25%]'),
 };
+
+/** Vorladen des Hero-Bildes (BaseLayout `heroPreload`). */
+export interface HeroPreload { href: string; srcset?: string; sizes?: string; media?: string }
+
+/** Standard: Tür mit Schmidt-Schlüssel, getrennt nach Handy und Desktop. */
+export const DOOR_PRELOAD: HeroPreload[] = [
+  { href: '/images/schmidt24/hero-tuer-schluessel-mobil-900.webp', srcset: '/images/schmidt24/hero-tuer-schluessel-mobil-600.webp 600w, /images/schmidt24/hero-tuer-schluessel-mobil-900.webp 900w', sizes: '100vw', media: '(max-width: 767px)' },
+  { href: '/images/schmidt24/hero-tuer-schluessel-2200.webp', srcset: '/images/schmidt24/hero-tuer-schluessel-1280.webp 1280w, /images/schmidt24/hero-tuer-schluessel-2200.webp 2200w', sizes: '100vw', media: '(min-width: 768px)' },
+];
+
+/** Für Seiten mit eigenem Hero-Motiv (DoorHero `visual`). */
+export function heroPreloadFor(v?: { src: string; srcset?: string }): HeroPreload[] {
+  return v ? [{ href: v.src, srcset: v.srcset, sizes: '(min-width: 768px) 58vw, 100vw' }] : DOOR_PRELOAD;
+}

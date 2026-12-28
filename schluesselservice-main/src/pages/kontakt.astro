@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
-import { PAGE_HERO_VISUALS } from '../data/serviceImages';
+import { PAGE_HERO_VISUALS, heroPreloadFor } from '../data/serviceImages';
 import DoorHero from '../components/DoorHero.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Header from '../components/Header.astro';
@@ -17,7 +17,7 @@ const title = `Kontakt – Schlüsseldienst Essen & NRW, 24h Notdienst`;
 const description = `Schlüsseldienst Schmidt erreichen Sie rund um die Uhr telefonisch: ${phoneDisplay}. 24h Notdienst, Preisauskunft vor dem Einsatz — Essen & ganz NRW.`;
 ---
 
-<BaseLayout title={title} description={description} canonical={`${siteUrl}/kontakt`}>
+<BaseLayout heroPreload={heroPreloadFor(PAGE_HERO_VISUALS.kontakt)} title={title} description={description} canonical={`${siteUrl}/kontakt`}>
   <EmergencyBanner />
   <Header />
 

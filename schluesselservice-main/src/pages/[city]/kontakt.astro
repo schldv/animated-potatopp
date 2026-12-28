@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_URL } from '../../lib/site';
 import EmergencyBanner from '../../components/EmergencyBanner.astro';
-import { serviceHeroVisual, PAGE_HERO_VISUALS } from '../../data/serviceImages';
+import { serviceHeroVisual, PAGE_HERO_VISUALS, heroPreloadFor } from '../../data/serviceImages';
 import DoorHero from '../../components/DoorHero.astro';
 import Header from '../../components/Header.astro';
 import Icon from '../../components/Icon.astro';
@@ -61,7 +61,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} canonical={pageUrl} schema={contactSchema} city={city.name}>
+<BaseLayout heroPreload={heroPreloadFor(PAGE_HERO_VISUALS.kontakt)} title={title} description={description} canonical={pageUrl} schema={contactSchema} city={city.name}>
   <script type="application/ld+json" slot="head" set:html={jsonLd(breadcrumbSchema)} />
   <EmergencyBanner city={city.name} />
   <Header city={city.name} citySlug={city.slug} />

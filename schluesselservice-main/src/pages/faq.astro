@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
-import { PAGE_HERO_VISUALS } from '../data/serviceImages';
+import { PAGE_HERO_VISUALS, heroPreloadFor } from '../data/serviceImages';
 import DoorHero from '../components/DoorHero.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Header from '../components/Header.astro';
@@ -63,7 +63,7 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} canonical={`${siteUrl}/faq`} schema={faqSchema}>
+<BaseLayout heroPreload={heroPreloadFor(PAGE_HERO_VISUALS.faq)} title={title} description={description} canonical={`${siteUrl}/faq`} schema={faqSchema}>
   <EmergencyBanner />
   <Header />
 
