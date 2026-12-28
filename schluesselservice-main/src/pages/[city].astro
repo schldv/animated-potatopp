@@ -11,6 +11,7 @@ import Reviews from '../components/Reviews.astro';
 import Footer from '../components/Footer.astro';
 import { CITIES } from '../data/cities';
 import { heroImageForCity, heroAlt } from '../data/heroImages';
+import { cityLocal, lageText, tuerenText, cityLocalFaq } from '../lib/cityLocalText';
 import { CITY_SERVICES } from '../data/services';
 import { jsonLd } from '../lib/jsonld';
 
@@ -30,6 +31,12 @@ const siteUrl = SITE_URL;
 // Reaktionszeit: nur die beiden Werte verwenden, die auf der Website bereits belegt sind.
 const isHeadquarters = cityData.distanceKm === 0;
 const responseTime = isHeadquarters ? 'unter 15 Min.' : '20–35 Min.';
+// Stadteigene Inhalte aus data/cityLocal.ts (überprüfbare Fakten).
+const local = cityLocal(cityData);
+const lage = local ? lageText(cityData, local, responseTime) : '';
+const tueren = local ? tuerenText(cityData, local) : [];
+const teile = local?.teile ?? cityData.districts ?? [];
+const teileArt = local?.teileArt ?? 'Stadtteile';
 
 // Essen ist Hauptstandort UND Thema der Startseite. Damit beide Seiten nicht um
 // dasselbe Keyword konkurrieren (Kannibalisierung), ist die Startseite der breite
@@ -79,10 +86,10 @@ const breadcrumbSchema = {
   ],
 };
 
-const faqItems = [
+const faqItemsBase = [
   {
     question: `Wie schnell ist der Schlüsseldienst in ${cityData.name} vor Ort?`,
-    answer: `${cityData.name} liegt ${cityData.distanceKm} km von unserem Standort in Essen entfernt; als Richtwert planen Sie bitte ${responseTime} ein. Die tatsächliche Zeit hängt von Verkehrslage und Tageszeit ab — beim Anruf sagen wir Ihnen konkret, wann ein Techniker bei Ihnen sein kann. Unser Notdienst ist 24 Stunden täglich, 365 Tage im Jahr einsatzbereit.`,
+    answer: `${cityData.distanceKm > 30 ? `Aufträge in ${cityData.name} übernimmt unser Team in der Region` : `${cityData.name} liegt ${cityData.distanceKm} km von unserem Standort in Essen entfernt`}; als Richtwert planen Sie bitte ${responseTime} ein. Die tatsächliche Zeit hängt von Verkehrslage und Tageszeit ab — beim Anruf sagen wir Ihnen konkret, wann ein Techniker bei Ihnen sein kann. Unser Notdienst ist 24 Stunden täglich, 365 Tage im Jahr einsatzbereit.`,
   },
   {
     question: `Was soll ich tun, wenn ich in ${cityData.name} ausgesperrt bin?`,
@@ -109,6 +116,7 @@ const faqItems = [
     answer: `Je nach Einsatz können Sie bequem bar oder mit EC- bzw. Kreditkarte bezahlen. Sie erhalten nach dem Einsatz immer eine vollständige Rechnung.`,
   },
 ];
+const faqItems = [...faqItemsBase, ...(local ? cityLocalFaq(cityData, local, responseTime) : [])];
 const cityImage = heroImageForCity(cityData.slug);
 ---
 
@@ -155,16 +163,28 @@ const cityImage = heroImageForCity(cityData.slug);
         nach {cityData.name} losfährt.
       </p>
 
-      {cityData.districts && cityData.districts.length > 0 && (
-        <div class="bg-mist rounded-lg p-6 mb-8">
-          <h3 class="font-semibold text-gray-900 mb-3">Stadtteile in {cityData.name} — alle abgedeckt:</h3>
-          <div class="flex flex-wrap gap-2">
-            {cityData.districts.map(district => (
-              <span class="bg-white ring-1 ring-black/10 text-gray-700 text-sm font-medium px-3 py-1 rounded-full">
-                {district}
-              </span>
+      {lage && (
+        <>
+          <h3 class="mt-10 text-xl md:text-2xl font-extrabold tracking-tight text-ink">Lage und Anfahrt</h3>
+          <p class="mt-3 text-gray-700 leading-relaxed">{lage}</p>
+        </>
+      )}
+
+      {tueren.length > 0 && (
+        <>
+          <h3 class="mt-10 text-xl md:text-2xl font-extrabold tracking-tight text-ink">Türen und Schlösser in {cityData.name}</h3>
+          {tueren.map(t => <p class="mt-3 text-gray-700 leading-relaxed">{t}</p>)}
+        </>
+      )}
+
+      {teile.length > 0 && (
+        <div class="mt-10 bg-mist rounded-lg p-6">
+          <h3 class="font-extrabold text-ink mb-3">{teileArt} in {cityData.name} — überall im Einsatz</h3>
+          <ul class="flex flex-wrap gap-2">
+            {teile.map(t => (
+              <li class="bg-white ring-1 ring-black/10 text-gray-700 text-sm font-medium px-3 py-1 rounded-full">{t}</li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 

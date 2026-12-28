@@ -65,7 +65,9 @@ export function cityFaq(city: City, service: Service): ServiceFaq[] {
       question: `Wie schnell sind Sie in ${city.name} vor Ort?`,
       answer: isHq
         ? `${city.name} ist unser Hauptstandort. Im Stadtgebiet trifft unser Techniker häufig innerhalb von unter 15 Minuten bei Ihnen ein. Die tatsächliche Zeit hängt von Verkehrslage und Tageszeit ab — beim Anruf nennen wir Ihnen einen konkreten Zeitrahmen.`
-        : `${city.name} liegt ${city.distanceKm} km von unserem Standort in Essen entfernt; als Richtwert planen Sie ${responseTimeFor(city)} ein. Die tatsächliche Zeit hängt von Verkehrslage und Tageszeit ab — beim Anruf nennen wir Ihnen einen konkreten Zeitrahmen. Erreichbar sind wir 24 Stunden täglich.`,
+        : city.distanceKm > 30
+          ? `Aufträge in ${city.name} übernimmt unser Team in der Region; als Richtwert planen Sie ${responseTimeFor(city)} ein. Verkehrslage und Tageszeit beeinflussen das — beim Anruf nennen wir Ihnen einen konkreten Zeitrahmen.`
+          : `${city.name} liegt ${city.distanceKm} km von unserem Standort in Essen entfernt; als Richtwert planen Sie ${responseTimeFor(city)} ein. Die tatsächliche Zeit hängt von Verkehrslage und Tageszeit ab — beim Anruf nennen wir Ihnen einen konkreten Zeitrahmen. Erreichbar sind wir 24 Stunden täglich.`,
     },
     {
       question: `Was kostet eine ${service.shortName} in ${city.name}?`,
@@ -104,7 +106,9 @@ export function cityGeneralFaq(city: City, serviceNames: string[]): ServiceFaq[]
       question: `Wie schnell ist der Schlüsseldienst in ${city.name} vor Ort?`,
       answer: isHq
         ? `${city.name} ist unser Hauptstandort. Im Stadtgebiet trifft unser Techniker häufig innerhalb von unter 15 Minuten bei Ihnen ein. Verkehrslage und Tageszeit beeinflussen das — beim Anruf nennen wir Ihnen einen konkreten Zeitrahmen.`
-        : `${city.name} liegt ${city.distanceKm} km von unserem Standort in Essen entfernt; als Richtwert planen Sie ${responseTimeFor(city)} ein. Verkehrslage und Tageszeit beeinflussen das — beim Anruf nennen wir Ihnen einen konkreten Zeitrahmen.`,
+        : city.distanceKm > 30
+          ? `Aufträge in ${city.name} übernimmt unser Team in der Region; als Richtwert planen Sie ${responseTimeFor(city)} ein. Verkehrslage und Tageszeit beeinflussen das — beim Anruf nennen wir Ihnen einen konkreten Zeitrahmen.`
+          : `${city.name} liegt ${city.distanceKm} km von unserem Standort in Essen entfernt; als Richtwert planen Sie ${responseTimeFor(city)} ein. Verkehrslage und Tageszeit beeinflussen das — beim Anruf nennen wir Ihnen einen konkreten Zeitrahmen.`,
     },
     {
       question: `Welche Leistungen bieten Sie in ${city.name} an?`,
