@@ -25,7 +25,7 @@ const description = `Impressum und Pflichtangaben gemäß §5 TMG der Schlüssel
   <EmergencyBanner city={cityData.name} />
   <Header city={cityData.name} citySlug={cityData.slug} />
 
-  <main class="py-16">
+  <main id="inhalt" class="py-16">
     <div class="container-main max-w-2xl">
       <h1 class="section-title mb-8">Impressum</h1>
 
@@ -73,7 +73,7 @@ const description = `Impressum und Pflichtangaben gemäß §5 TMG der Schlüssel
           <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
         </div>
 
-        <p class="text-xs text-gray-400 mt-8">Stand: {new Date().getFullYear()}</p>
+        <p class="text-xs text-gray-600 mt-8">Stand: {new Date().getFullYear()}</p>
       </section>
     </div>
   </main>

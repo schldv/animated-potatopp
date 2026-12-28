@@ -78,7 +78,7 @@ const breadcrumbSchema = {
     </div>
   </nav>
 
-  <main class="py-16 bg-white">
+  <main id="inhalt" class="py-16 bg-white">
     <div class="container-main max-w-2xl">
 
       <!-- Notruf -->
@@ -147,15 +147,15 @@ const breadcrumbSchema = {
             'Einen Lichtbildausweis für die Berechtigungsprüfung vor Ort',
           ].map(item => (
             <li class="flex gap-2.5 items-start">
-              <span class="text-gray-400 flex-shrink-0">•</span>
+              <span class="text-gray-600 flex-shrink-0">•</span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <p class="mt-8 text-center text-xs text-gray-400">
-        Firmenanschrift und alle Pflichtangaben finden Sie im <a href="/impressum" class="text-brand-600 hover:underline">Impressum</a>.
+      <p class="mt-8 text-center text-xs text-gray-600">
+        Firmenanschrift und alle Pflichtangaben finden Sie im <a href="/impressum" class="prose-link">Impressum</a>.
       </p>
     </div>
   </main>

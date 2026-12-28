@@ -120,6 +120,7 @@ const faqItems = [
   <script type="application/ld+json" slot="head" set:html={jsonLd(breadcrumbSchema)} />
   <EmergencyBanner />
   <Header />
+  <main id="inhalt">
 
   <!-- Hero -->
   <DoorHero visual={serviceHeroVisual('tueroeffnung')} title="Türöffnung Notdienst" subline="24 Stunden, 365 Tage." text="Zerstörungsfreie Türöffnung in Essen und ganz NRW. Vor Ort in unter 15 Minuten. Preisauskunft immer vor dem Einsatz." facts={[{ value: '< 15 Min.', label: 'vor Ort in Essen' }, { value: 'Ab 79 €', label: 'Preis vor der Anfahrt' }, { value: '24/7', label: 'auch an Feiertagen' }]} />
@@ -364,7 +365,7 @@ const faqItems = [
 
         <!-- Warnsignale -->
         <div class="bg-gray-50 p-8">
-          <p class="text-red-500 text-xs font-semibold uppercase tracking-widest mb-2">Warnsignale</p>
+          <p class="text-red-700 text-sm font-bold mb-2">Warnsignale</p>
           <h3 class="text-xl font-semibold text-gray-900 mb-8">So erkennen Sie schwarze Schafe</h3>
           <ul class="space-y-5">
             {[
@@ -376,7 +377,7 @@ const faqItems = [
               { label: 'Zusatzleistungen', text: 'Schlossaustausch wird sofort empfohlen — oft ohne Notwendigkeit, um die Rechnung zu erhöhen.' },
             ].map(item => (
               <li class="border-b border-gray-200 pb-5 last:border-0 last:pb-0">
-                <div class="text-red-500 text-xs font-semibold uppercase tracking-wide mb-1">{item.label}</div>
+                <div class="text-red-700 text-sm font-bold mb-1">{item.label}</div>
                 <div class="text-gray-600 text-sm leading-relaxed">{item.text}</div>
               </li>
             ))}
@@ -404,6 +405,8 @@ const faqItems = [
       </p>
     </div>
   </section>
+
+  </main>
 
   <Footer />
 </BaseLayout>

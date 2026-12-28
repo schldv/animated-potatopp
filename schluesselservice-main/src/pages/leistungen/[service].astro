@@ -80,6 +80,7 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
   <script type="application/ld+json" slot="head" set:html={jsonLd(breadcrumbSchema)} />
   <EmergencyBanner />
   <Header />
+  <main id="inhalt">
 
   <!-- Hero -->
   <DoorHero visual={serviceHeroVisual(service.slug)} title={service.heroLine1} subline={service.heroLine2} text={service.heroSub} note="Beratung und Auftragsannahme ausschließlich telefonisch." />
@@ -170,6 +171,15 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
     </div>
   </section>
 
+  {(service.slug === 'schliessanlagen' || service.slug === 'schlossaustausch') && (
+    <section class="bg-door text-white">
+      <div class="container-main flex flex-col gap-5 py-12 md:flex-row md:items-center md:justify-between">
+        <p class="max-w-[40rem] text-xl md:text-2xl font-extrabold leading-snug">Sie verwalten mehrere Objekte? Schließanlagen, Mieterwechsel und Notöffnung aus einer Hand.</p>
+        <a href="/hausverwaltungen" class="btn-sun shrink-0 px-6 py-3.5 text-[1.0625rem]">Für Hausverwaltungen</a>
+      </div>
+    </section>
+  )}
+
   <RelatedGuides topic={service.slug} />
 
   <FaqAccordion items={service.faq} city="Essen" />
@@ -185,6 +195,8 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
       </div>
     </div>
   </section>
+
+  </main>
 
   <Footer />
 </BaseLayout>

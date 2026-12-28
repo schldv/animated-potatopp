@@ -19,7 +19,7 @@ const noindex = true;
   <EmergencyBanner />
   <Header />
 
-  <main class="py-16">
+  <main id="inhalt" class="py-16">
     <div class="container-main">
       <h1 class="section-title mb-4">Unser Einsatzgebiet: {CITIES.length} Städte in NRW</h1>
       <p class="text-center text-gray-600 max-w-2xl mx-auto mb-14">
@@ -42,7 +42,7 @@ const noindex = true;
                 class="bg-white border border-gray-200 rounded-lg p-4 hover:ring-black/20 hover:shadow-md transition-all group"
               >
                 <div class="font-semibold text-gray-900 group-hover:text-brand-600 text-sm mb-1">{city.name}</div>
-                <div class="text-xs text-gray-400">{city.distanceKm}km · {city.population.toLocaleString('de-DE')} Einw.</div>
+                <div class="text-xs text-gray-600">{city.distanceKm}km · {city.population.toLocaleString('de-DE')} Einw.</div>
               </a>
             ))}
           </div>

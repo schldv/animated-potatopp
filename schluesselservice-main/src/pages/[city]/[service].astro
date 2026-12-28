@@ -93,6 +93,7 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
   <script type="application/ld+json" slot="head" set:html={jsonLd(breadcrumbSchema)} />
   <EmergencyBanner city={city.name} />
   <Header city={city.name} citySlug={city.slug} />
+  <main id="inhalt">
 
   <!-- Hero -->
   <DoorHero visual={serviceHeroVisual(service.slug)} title={`${service.shortName} ${city.name}`} text={service.heroSub} city={city.name} facts={[{ value: responseTime, label: `vor Ort in ${city.name}` }, { value: 'Preis vorab', label: 'vor der Anfahrt' }, { value: '24/7', label: 'auch an Feiertagen' }]} />
@@ -220,6 +221,15 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
     </div>
   </section>
 
+  {(service.slug === 'schliessanlagen' || service.slug === 'schlossaustausch') && (
+    <section class="bg-door text-white">
+      <div class="container-main flex flex-col gap-5 py-12 md:flex-row md:items-center md:justify-between">
+        <p class="max-w-[40rem] text-xl md:text-2xl font-extrabold leading-snug">Sie verwalten mehrere Objekte? Schließanlagen, Mieterwechsel und Notöffnung aus einer Hand.</p>
+        <a href="/hausverwaltungen" class="btn-sun shrink-0 px-6 py-3.5 text-[1.0625rem]">Für Hausverwaltungen</a>
+      </div>
+    </section>
+  )}
+
   <RelatedGuides topic={service.slug} city={city.name} />
 
   <FaqAccordion items={faqItems} city={city.name} />
@@ -240,6 +250,8 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
       </p>
     </div>
   </section>
+
+  </main>
 
   <Footer city={city.name} citySlug={city.slug} />
 </BaseLayout>

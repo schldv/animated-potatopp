@@ -55,6 +55,7 @@ const itemListSchema = {
   <script type="application/ld+json" slot="head" set:html={jsonLd(breadcrumbSchema)} />
   <EmergencyBanner />
   <Header />
+  <main id="inhalt">
 
   <!-- Hero -->
   <DoorHero visual={PAGE_HERO_VISUALS.leistungen} title="Leistungen rund um Tür, Schloss und Tresor" subline="" text="Vom Notfall bis zur Sicherheitslösung — alles rund um Schloss, Tür und Tresor in Essen und ganz NRW." />
@@ -66,7 +67,7 @@ const itemListSchema = {
     </div>
   </nav>
 
-  <main class="py-16 bg-white">
+  <div class="py-16 bg-white">
     <div class="container-main max-w-5xl">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {allServices.map(s => (
@@ -95,6 +96,8 @@ const itemListSchema = {
         <p class="mt-3 text-xs text-gray-500">24 Stunden täglich, 365 Tage im Jahr — auch an Feiertagen</p>
       </div>
     </div>
+  </div>
+
   </main>
 
   <Footer />

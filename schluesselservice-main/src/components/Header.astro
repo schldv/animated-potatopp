@@ -38,6 +38,8 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => (href.replace(/\/$/, '') || '/') === current;
 ---
 
+<a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-sun focus:px-4 focus:py-2.5 focus:font-bold focus:text-ink">Zum Inhalt springen</a>
+
 <header id="site-header" class="bg-door text-white sticky top-0 z-40 border-b border-white/10">
   <div class="container-main h-16 flex items-center justify-between gap-6">
     <a href={citySlug ? `/${citySlug}` : '/'} class="flex items-center gap-2.5 shrink-0" aria-label="Schlüsseldienst Schmidt – zur Startseite">

@@ -1,0 +1,128 @@
+---
+/**
+ * Landingpage für Hausverwaltungen, Vermieter und Gewerbe (B2B).
+ * Konditionen (Abrechnung über die Verwaltung, feste Vereinbarung) sind
+ * bewusst als „auf Anfrage“ formuliert, bis der Inhaber sie bestätigt.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../lib/site';
+import DoorHero from '../components/DoorHero.astro';
+import Header from '../components/Header.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import Footer from '../components/Footer.astro';
+import EmergencyBanner from '../components/EmergencyBanner.astro';
+import Icon from '../components/Icon.astro';
+import { jsonLd } from '../lib/jsonld';
+import { serviceHeroVisual, heroPreloadFor, SERVICE_IMAGES } from '../data/serviceImages';
+
+const phone = '+49 155 11447266';
+const phoneDisplay = '0155 11447266';
+const title = 'Schlüsseldienst für Hausverwaltungen & Vermieter | Schmidt';
+const description = 'Schließanlagen, Zylindertausch bei Mieterwechsel, Notöffnung für Mieter: ein Ansprechpartner für Hausverwaltungen und Vermieter in Essen und NRW.';
+const visual = serviceHeroVisual('schliessanlagen');
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Schlüsseldienst für Hausverwaltungen und Vermieter',
+  serviceType: 'Schließanlagen, Schlosstausch und Notöffnung für Wohn- und Gewerbeobjekte',
+  provider: { '@id': `${SITE_URL}/#betrieb` },
+  areaServed: { '@type': 'State', name: 'Nordrhein-Westfalen' },
+  audience: { '@type': 'BusinessAudience', audienceType: 'Hausverwaltungen, Vermieter, Wohnungsunternehmen, Gewerbe' },
+  url: `${SITE_URL}/hausverwaltungen/`,
+};
+
+const leistungen = [
+  { icon: 'building', title: 'Schließanlagen', text: 'Planung nach Schließplan, Montage, Erweiterung bei neuen Türen und Nachbestellung von Schlüsseln gegen Sicherungskarte.' },
+  { icon: 'cylinder', title: 'Mieterwechsel', text: 'Zylindertausch zwischen Auszug und Einzug — damit kein ehemaliger Schlüssel mehr passt. Auf Wunsch gleichschließend für Wohnungs-, Keller- und Briefkastentür.' },
+  { icon: 'key', title: 'Schlüsselverlust', text: 'Geht ein Schlüssel einer Schließanlage verloren, prüfen wir, welche Zylinder getauscht werden müssen, und nennen die Kosten vorab.' },
+  { icon: 'door', title: 'Notöffnung für Mieter', text: 'Rund um die Uhr, zerstörungsfrei und mit Berechtigungsprüfung. Ihre Mieter rufen direkt an; den Preis nennen wir vor der Anfahrt.' },
+  { icon: 'shield', title: 'Einbruchschutz im Objekt', text: 'Haus- und Kellereingänge, Gemeinschaftstüren, Nebeneingänge: Schwachstellen prüfen und gezielt nachrüsten.' },
+  { icon: 'receipt', title: 'Saubere Dokumentation', text: 'Vollständige Rechnung mit Objekt, Tür und Arbeiten — nachvollziehbar für Eigentümer und Abrechnung.' },
+] as const;
+
+const faq = [
+  { question: 'Können Mieter Sie direkt anrufen?', answer: 'Ja. Viele Verwaltungen hinterlegen unsere Nummer im Hausaushang oder in den Mieterinformationen. Wir sind rund um die Uhr erreichbar und prüfen vor jeder Öffnung die Berechtigung.' },
+  { question: 'Kann die Rechnung an die Verwaltung gehen?', answer: 'Sprechen Sie uns an — wie abgerechnet wird, vereinbaren wir mit Ihnen vor dem ersten Einsatz.' },
+  { question: 'Bieten Sie eine feste Vereinbarung für mehrere Objekte an?', answer: 'Auf Anfrage. Rufen Sie an und schildern Sie kurz Ihre Objekte und den typischen Bedarf.' },
+  { question: 'Wie läuft eine Nachbestellung bei Schließanlagen?', answer: 'Schlüssel für eine Schließanlage gibt es nur gegen Vorlage der Sicherungskarte. So bleibt nachvollziehbar, wer Schlüssel bekommt.' },
+  { question: 'In welchen Städten sind Sie für Verwaltungen tätig?', answer: 'In Essen und in den Städten auf unserem Einsatzgebiet in NRW — die vollständige Liste finden Sie auf der Startseite unter „Wo sollen wir klingeln?“.' },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={`${SITE_URL}/hausverwaltungen`} heroPreload={heroPreloadFor(visual)}>
+  <script type="application/ld+json" slot="head" set:html={jsonLd(serviceSchema)} />
+  <Header />
+  <main id="inhalt">
+    <DoorHero
+      visual={visual}
+      title="Für Hausverwaltungen"
+      subline="Ein Ansprechpartner für alle Türen."
+      text="Für Verwaltungen und Vermieter: Schließanlagen, Zylindertausch beim Mieterwechsel und Notöffnung für Ihre Mieter — in Essen und ganz NRW."
+      facts={[
+        { value: '24/7', label: 'Notöffnung für Mieter' },
+        { value: 'Vorab', label: 'Preis vor dem Einsatz' },
+        { value: 'NRW', label: 'Essen und Umgebung' },
+      ]}
+    />
+    <Breadcrumbs items={[{ label: 'Hausverwaltungen' }]} />
+
+    <section class="py-20 md:py-24 bg-paper">
+      <div class="container-main">
+        <h2 class="section-title max-w-[20ch]">Was wir für Verwaltungen übernehmen</h2>
+        <ul class="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {leistungen.map(l => (
+            <li class="border-t-4 border-sun pt-5">
+              <Icon name={l.icon} class="h-7 w-7 text-brand-600" />
+              <h3 class="mt-4 text-xl font-extrabold tracking-tight text-ink">{l.title}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-gray-600">{l.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-24 bg-mist">
+      <div class="container-main grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:items-center">
+        <div>
+          <h2 class="section-title">So arbeiten wir mit Verwaltungen</h2>
+          <ol class="mt-8 space-y-6">
+            {[
+              ['Kurzes Gespräch', 'Sie schildern Objekte, Türen und typischen Bedarf. Wir klären Ansprechpartner und Abrechnung.'],
+              ['Bestandsaufnahme', 'Bei Schließanlagen erfassen wir die Türen und erstellen oder übernehmen den Schließplan.'],
+              ['Einsatz', 'Termine nach Absprache, Notfälle rund um die Uhr. Preis immer vorab.'],
+              ['Dokumentation', 'Rechnung mit Objekt, Tür und Arbeiten — nachvollziehbar für Eigentümer.'],
+            ].map(([t, d], i) => (
+              <li class="grid grid-cols-[2.5rem_1fr] gap-4">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-door text-white font-bold tabular-nums">{i + 1}</span>
+                <span><span class="block text-lg font-extrabold text-ink">{t}</span><span class="mt-1 block text-gray-600 leading-relaxed">{d}</span></span>
+              </li>
+            ))}
+          </ol>
+          <a href={`tel:${phone}`} class="btn-sun mt-10 px-6 py-3.5 text-lg">
+            <Icon name="phone" class="h-5 w-5" /> Gespräch vereinbaren: {phoneDisplay}
+          </a>
+        </div>
+        <figure>
+          <img
+            src={SERVICE_IMAGES.schlossaustausch.src}
+            srcset={SERVICE_IMAGES.schlossaustausch.srcset}
+            sizes="(min-width: 1024px) 420px, 100vw"
+            width={SERVICE_IMAGES.schlossaustausch.width}
+            height={SERVICE_IMAGES.schlossaustausch.height}
+            alt={SERVICE_IMAGES.schlossaustausch.alt}
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/5] w-full rounded-lg object-cover shadow-[0_30px_60px_-34px_rgb(11_63_146/0.55)]"
+          />
+          <figcaption class="mt-3 text-sm text-gray-600">Neuer Zylinder beim Mieterwechsel: Alte Schlüssel passen nicht mehr.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <FaqAccordion items={faq} title="Fragen von Verwaltungen" />
+  </main>
+  <Footer />
+  <EmergencyBanner />
+</BaseLayout>

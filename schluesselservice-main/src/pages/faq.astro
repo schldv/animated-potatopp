@@ -66,17 +66,18 @@ const faqSchema = {
 <BaseLayout heroPreload={heroPreloadFor(PAGE_HERO_VISUALS.faq)} title={title} description={description} canonical={`${siteUrl}/faq`} schema={faqSchema}>
   <EmergencyBanner />
   <Header />
+  <main id="inhalt">
 
   <!-- Page Hero -->
   <DoorHero visual={PAGE_HERO_VISUALS.faq} title="Häufige Fragen" subline="Kurz beantwortet." text="Antworten zu Türöffnung, Schlossservice, Einbruchschutz und mehr." />
   <Breadcrumbs items={[{ label: 'Häufige Fragen' }]} />
 
-  <main class="py-16">
+  <div class="py-16">
     <div class="container-main max-w-3xl">
 
       {categories.map(cat => (
         <div class="mb-12">
-          <h2 class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-5 pb-3 border-b border-gray-100">{cat}</h2>
+          <h2 class="text-sm font-bold text-gray-700 mb-5 pb-3 border-b border-gray-100">{cat}</h2>
           <div class="space-y-4">
             {faqs.filter(f => f.category === cat).map((item, i) => (
               <div class="border border-gray-200 rounded-lg overflow-hidden">
@@ -109,6 +110,8 @@ const faqSchema = {
         </a>
       </div>
     </div>
+  </div>
+
   </main>
 
   <Footer />

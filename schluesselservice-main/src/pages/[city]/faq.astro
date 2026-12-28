@@ -47,6 +47,7 @@ const breadcrumbSchema = {
   <script type="application/ld+json" slot="head" set:html={jsonLd(breadcrumbSchema)} />
   <EmergencyBanner city={city.name} />
   <Header city={city.name} citySlug={city.slug} />
+  <main id="inhalt">
 
   <!-- Hero -->
   <DoorHero visual={PAGE_HERO_VISUALS.faq} title={`Häufige Fragen ${city.name}`} subline="Kurz beantwortet." text={`Die wichtigsten Antworten zu Anfahrt, Kosten und Ablauf in ${city.name}.`} city={city.name} facts={[{ value: responseTime, label: `vor Ort in ${city.name}` }, { value: 'Preis vorab', label: 'vor der Anfahrt' }, { value: '24/7', label: 'auch an Feiertagen' }]} />
@@ -99,6 +100,8 @@ const breadcrumbSchema = {
       </p>
     </div>
   </section>
+
+  </main>
 
   <Footer city={city.name} citySlug={city.slug} />
 </BaseLayout>

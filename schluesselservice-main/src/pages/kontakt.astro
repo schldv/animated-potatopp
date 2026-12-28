@@ -20,12 +20,13 @@ const description = `Schlüsseldienst Schmidt erreichen Sie rund um die Uhr tele
 <BaseLayout heroPreload={heroPreloadFor(PAGE_HERO_VISUALS.kontakt)} title={title} description={description} canonical={`${siteUrl}/kontakt`}>
   <EmergencyBanner />
   <Header />
+  <main id="inhalt">
 
   <!-- Page Hero -->
   <DoorHero visual={PAGE_HERO_VISUALS.kontakt} title="Kontakt" subline="Rund um die Uhr erreichbar." text="Wir arbeiten ohne Kontaktformular. Rufen Sie uns an — rund um die Uhr, auch nachts und an Feiertagen." />
   <Breadcrumbs items={[{ label: 'Kontakt' }]} />
 
-  <main class="py-16">
+  <div class="py-16">
     <div class="container-main max-w-2xl">
 
       <!-- Notruf -->
@@ -75,18 +76,20 @@ const description = `Schlüsseldienst Schmidt erreichen Sie rund um die Uhr tele
             'Einen Lichtbildausweis für die Berechtigungsprüfung vor Ort',
           ].map(item => (
             <li class="flex gap-2.5 items-start">
-              <span class="text-gray-400 flex-shrink-0">•</span>
+              <span class="text-gray-600 flex-shrink-0">•</span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <p class="mt-8 text-center text-xs text-gray-400">
-        Firmenanschrift und alle Pflichtangaben finden Sie im <a href="/impressum" class="text-brand-600 hover:underline">Impressum</a>.
+      <p class="mt-8 text-center text-xs text-gray-600">
+        Firmenanschrift und alle Pflichtangaben finden Sie im <a href="/impressum" class="prose-link">Impressum</a>.
       </p>
 
     </div>
+  </div>
+
   </main>
 
   <Footer />

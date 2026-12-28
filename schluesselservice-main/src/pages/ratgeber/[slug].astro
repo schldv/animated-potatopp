@@ -43,7 +43,7 @@ const others = ARTICLES.filter(a => a.slug !== article.slug).slice(0, 3);
 <BaseLayout title={article.title} description={article.description} canonical={url}>
   <script type="application/ld+json" slot="head" set:html={jsonLd(articleSchema)} />
   <Header />
-  <main>
+  <main id="inhalt">
     <DoorHero title={article.h1} subline="" text={article.description} />
     <Breadcrumbs items={[{ label: 'Ratgeber', href: '/ratgeber' }, { label: article.h1 }]} />
 
@@ -86,7 +86,7 @@ const others = ARTICLES.filter(a => a.slug !== article.slug).slice(0, 3);
           </p>
         </div>
 
-        <aside class="lg:sticky lg:top-28 space-y-6">
+        <div class="lg:sticky lg:top-28 space-y-6">
           <div class="rounded-lg bg-door p-6 text-white">
             <p class="text-lg font-extrabold leading-tight">Akut ein Problem?</p>
             <p class="mt-2 text-sm text-white/80">Rund um die Uhr erreichbar. Den Preis nennen wir vor der Anfahrt.</p>
@@ -100,7 +100,7 @@ const others = ARTICLES.filter(a => a.slug !== article.slug).slice(0, 3);
               {others.map(o => <li><a href={`/ratgeber/${o.slug}`} class="text-brand-600 font-semibold hover:underline underline-offset-2">{o.h1}</a></li>)}
             </ul>
           </nav>
-        </aside>
+        </div>
       </div>
     </article>
 
