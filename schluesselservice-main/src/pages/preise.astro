@@ -1,0 +1,120 @@
+---
+/**
+ * Preisseite. Alle Zahlen kommen aus data/prices.ts.
+ * ⚠️ Solange PRICES_CONFIRMED = false ist, sind die Werte Platzhalter —
+ * nicht live schalten (siehe prices.ts).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../lib/site';
+import DoorHero from '../components/DoorHero.astro';
+import Header from '../components/Header.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import Footer from '../components/Footer.astro';
+import EmergencyBanner from '../components/EmergencyBanner.astro';
+import Icon from '../components/Icon.astro';
+import { jsonLd } from '../lib/jsonld';
+import { PRICE_GROUPS, PRICE_FACTS, fmtPrice } from '../data/prices';
+
+const phone = '+49 155 11447266';
+const phoneDisplay = '0155 11447266';
+const title = 'Preise Schlüsseldienst Essen – Türöffnung ab 79 € | Schmidt';
+const description = 'Was kostet der Schlüsseldienst? Türöffnung ab 79 €, Zylindertausch, Autoöffnung, Tresor: alle Preise inkl. MwSt. und Anfahrt, vorab verbindlich genannt.';
+
+const offerSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Preise Schlüsseldienst Schmidt',
+  url: `${SITE_URL}/preise/`,
+  itemListElement: PRICE_GROUPS.flatMap(g => g.zeilen)
+    .filter(z => z.hinweis !== 'auf Angebot' && z.hinweis !== 'Aufschlag')
+    .map(z => ({
+      '@type': 'Offer',
+      name: z.detail ? `${z.leistung} (${z.detail})` : z.leistung,
+      priceCurrency: 'EUR',
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: z.ab, priceCurrency: 'EUR', valueAddedTaxIncluded: true },
+      seller: { '@id': `${SITE_URL}/#betrieb` },
+    })),
+};
+
+const faq = [
+  { question: 'Was kostet eine Türöffnung?', answer: `Eine zugefallene Tür öffnen wir werktags tagsüber ab ${PRICE_GROUPS[0].zeilen[0].ab} €. Abends, nachts, am Wochenende und an Feiertagen gelten die Preise aus der Tabelle oben. Den genauen Preis nennen wir am Telefon, bevor jemand losfährt.` },
+  { question: 'Ist die Anfahrt im Preis enthalten?', answer: `${PRICE_FACTS.anfahrt}. Es gibt keine versteckte Anfahrtspauschale.` },
+  { question: 'Warum kostet eine abgeschlossene Tür mehr?', answer: 'Eine nur zugefallene Tür öffnen wir meist in wenigen Minuten über die Falle. Ist die Tür abgeschlossen, muss das Schloss selbst geöffnet werden — das dauert länger und braucht anderes Werkzeug.' },
+  { question: 'Wann wird gebohrt — und kostet das extra?', answer: 'Gebohrt wird nur, wenn es nicht anders geht, und nur nach Ihrer Zustimmung. Dann brauchen Sie einen neuen Zylinder; dessen Preis nennen wir vorher.' },
+  { question: 'Wie kann ich bezahlen?', answer: `${PRICE_FACTS.zahlung}. Sie erhalten immer eine vollständige Rechnung mit allen Positionen.` },
+  { question: 'Woran erkenne ich überhöhte Preise?', answer: 'Seriöse Betriebe nennen den Preis vor der Arbeit, rechnen transparent ab und verkaufen kein neues Schloss, wenn es nicht nötig ist. Vorsicht bei sehr niedrigen Lockpreisen in Anzeigen, die vor Ort plötzlich ein Vielfaches kosten.' },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={`${SITE_URL}/preise`}>
+  <script type="application/ld+json" slot="head" set:html={jsonLd(offerSchema)} />
+  <Header />
+  <main>
+    <DoorHero
+      title="Preise"
+      subline="Vorher gesagt, nachher bezahlt."
+      text="Den verbindlichen Preis nennen wir am Telefon — bevor jemand losfährt. Alle Preise inklusive MwSt. und Anfahrt."
+      facts={[
+        { value: `Ab ${PRICE_GROUPS[0].zeilen[0].ab} €`, label: 'Türöffnung werktags' },
+        { value: 'Inklusive', label: 'Anfahrt und MwSt.' },
+        { value: 'Vorab', label: 'Preis am Telefon' },
+      ]}
+    />
+    <Breadcrumbs items={[{ label: 'Preise' }]} />
+
+    <section class="py-20 md:py-24 bg-paper">
+      <div class="container-main grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16 lg:items-start">
+        <div class="space-y-12">
+          {PRICE_GROUPS.map(g => (
+            <div>
+              <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-ink">{g.titel}</h2>
+              <p class="mt-2 text-gray-600 leading-relaxed max-w-[60ch]">{g.beschreibung}</p>
+              <table class="mt-5 w-full text-left">
+                <caption class="sr-only">Preise {g.titel}</caption>
+                <tbody class="divide-y divide-black/10 border-y border-ink">
+                  {g.zeilen.map(z => (
+                    <tr>
+                      <th scope="row" class="py-4 pr-4 font-semibold text-ink align-top">
+                        {z.leistung}
+                        {z.detail && <span class="block text-sm font-normal text-gray-600">{z.detail}</span>}
+                      </th>
+                      <td class="py-4 text-right align-top whitespace-nowrap">
+                        <span class="text-lg font-extrabold tracking-tight text-ink tabular-nums">{fmtPrice(z)}</span>
+                        {z.hinweis && z.hinweis !== 'auf Angebot' && z.hinweis !== 'Aufschlag' && <span class="block text-xs text-gray-600">{z.hinweis}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+          <p class="text-sm text-gray-600">{PRICE_FACTS.mwst} {PRICE_FACTS.anfahrt}. Zahlung: {PRICE_FACTS.zahlung}.</p>
+        </div>
+
+        <aside class="lg:sticky lg:top-28 rounded-lg bg-mist p-6 md:p-7">
+          <h2 class="text-xl font-extrabold tracking-tight text-ink">So entsteht der Preis</h2>
+          <ul class="mt-4 space-y-3 text-[0.9375rem] text-gray-700">
+            {[
+              'Uhrzeit und Wochentag des Einsatzes',
+              'Zugefallen oder abgeschlossen',
+              'Art von Tür und Schloss',
+              'Material nur, wenn Sie es wünschen',
+            ].map(t => (
+              <li class="flex gap-2.5"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />{t}</li>
+            ))}
+          </ul>
+          <a href={`tel:${phone}`} class="btn-sun mt-6 w-full px-6 py-3.5 text-[1.0625rem]">
+            <Icon name="phone" class="h-5 w-5" />
+            Preis erfragen: {phoneDisplay}
+          </a>
+          <p class="mt-3 text-sm text-gray-600">Mehr dazu im Ratgeber: <a href="/ratgeber/was-kostet-ein-schluesseldienst" class="prose-link">Was kostet ein Schlüsseldienst?</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <FaqAccordion items={faq} title="Fragen zu den Preisen" />
+  </main>
+  <Footer />
+  <EmergencyBanner />
+</BaseLayout>

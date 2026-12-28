@@ -4,17 +4,18 @@
  */
 export interface ServiceImage {
   src: string;
+  srcset?: string;
   width: number;
   height: number;
   alt: string;
 }
 
 export const SERVICE_IMAGES: Record<string, ServiceImage> = {
-  tueroeffnung: { src: '/images/schmidt24/leistung-tueroeffnung.jpg', width: 1400, height: 1195, alt: 'Geöffnete blaue Haustür bei Nacht, warmes Licht fällt nach draußen' },
-  schlossaustausch: { src: '/images/schmidt24/leistung-schlossaustausch.webp', width: 1000, height: 1250, alt: 'Schließzylinder aus Messing mit drei neuen Schlüsseln' },
-  einbruchschutz: { src: '/images/schmidt24/leistung-einbruchschutz.webp', width: 1000, height: 1250, alt: 'Ausgefahrener Riegel an der Stirnseite einer Tür' },
-  schliessanlagen: { src: '/images/schmidt24/leistung-schliessanlagen.webp', width: 1000, height: 1250, alt: 'Neun nummerierte Schlüssel an einer blauen Tafel' },
-  tresoroeffnung: { src: '/images/schmidt24/leistung-tresoroeffnung.jpg', width: 1000, height: 1250, alt: 'Zahlenschloss eines Tresors' },
+  tueroeffnung: { src: '/images/schmidt24/leistung-tueroeffnung-1400.webp', srcset: '/images/schmidt24/leistung-tueroeffnung-700.webp 700w, /images/schmidt24/leistung-tueroeffnung-1400.webp 1400w', width: 1400, height: 1195, alt: 'Geöffnete blaue Haustür bei Nacht, warmes Licht fällt nach draußen' },
+  schlossaustausch: { src: '/images/schmidt24/leistung-schlossaustausch.webp', srcset: '/images/schmidt24/leistung-schlossaustausch-500.webp 500w, /images/schmidt24/leistung-schlossaustausch.webp 1000w', width: 1000, height: 1250, alt: 'Schließzylinder aus Messing mit drei neuen Schlüsseln' },
+  einbruchschutz: { src: '/images/schmidt24/leistung-einbruchschutz.webp', srcset: '/images/schmidt24/leistung-einbruchschutz-500.webp 500w, /images/schmidt24/leistung-einbruchschutz.webp 1000w', width: 1000, height: 1250, alt: 'Ausgefahrener Riegel an der Stirnseite einer Tür' },
+  schliessanlagen: { src: '/images/schmidt24/leistung-schliessanlagen.webp', srcset: '/images/schmidt24/leistung-schliessanlagen-500.webp 500w, /images/schmidt24/leistung-schliessanlagen.webp 1000w', width: 1000, height: 1250, alt: 'Neun nummerierte Schlüssel an einer blauen Tafel' },
+  tresoroeffnung: { src: '/images/schmidt24/leistung-tresoroeffnung-1000.webp', srcset: '/images/schmidt24/leistung-tresoroeffnung-500.webp 500w, /images/schmidt24/leistung-tresoroeffnung-1000.webp 1000w', width: 1000, height: 1250, alt: 'Zahlenschloss eines Tresors' },
 };
 
 /**

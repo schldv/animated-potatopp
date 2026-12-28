@@ -51,6 +51,8 @@ const ASPECT = {
     <span class:list={['block overflow-hidden rounded-md bg-mist', ASPECT[size]]}>
       <img
         src={image.src}
+        srcset={image.srcset}
+        sizes={size === 'lead' ? '(min-width: 768px) 620px, 100vw' : size === 'second' ? '(min-width: 768px) 440px, 100vw' : '(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw'}
         width={image.width}
         height={image.height}
         alt={image.alt}

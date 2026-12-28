@@ -4,6 +4,7 @@ import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import { PAGE_HERO_VISUALS } from '../data/serviceImages';
 import DoorHero from '../components/DoorHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import Footer from '../components/Footer.astro';
@@ -22,6 +23,7 @@ const description = `Schlüsseldienst Schmidt erreichen Sie rund um die Uhr tele
 
   <!-- Page Hero -->
   <DoorHero visual={PAGE_HERO_VISUALS.kontakt} title="Kontakt" subline="Rund um die Uhr erreichbar." text="Wir arbeiten ohne Kontaktformular. Rufen Sie uns an — rund um die Uhr, auch nachts und an Feiertagen." />
+  <Breadcrumbs items={[{ label: 'Kontakt' }]} />
 
   <main class="py-16">
     <div class="container-main max-w-2xl">

@@ -1,0 +1,43 @@
+---
+/** Ratgeber-Übersicht. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_URL } from '../../lib/site';
+import DoorHero from '../../components/DoorHero.astro';
+import Header from '../../components/Header.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Footer from '../../components/Footer.astro';
+import EmergencyBanner from '../../components/EmergencyBanner.astro';
+import Icon from '../../components/Icon.astro';
+import { ARTICLES } from '../../data/ratgeber';
+---
+
+<BaseLayout
+  title="Ratgeber Schlüsseldienst: Tür zu, Schlüssel weg | Schmidt"
+  description="Antworten vom Schlüsseldienst: Tür zugefallen, Schlüssel abgebrochen oder verloren, Preise, Abzocke erkennen und Einbruchschutz in der Mietwohnung."
+  canonical={`${SITE_URL}/ratgeber`}
+>
+  <Header />
+  <main>
+    <DoorHero title="Ratgeber" subline="Was tun, wenn die Tür zu ist?" text="Kurze, ehrliche Antworten auf die Fragen, die wir am Telefon am häufigsten hören." />
+    <Breadcrumbs items={[{ label: 'Ratgeber' }]} />
+    <section class="py-16 md:py-20 bg-paper">
+      <div class="container-main">
+        <ul class="grid gap-x-8 gap-y-2 md:grid-cols-2 border-t border-ink">
+          {ARTICLES.map(a => (
+            <li class="border-b border-black/15">
+              <a href={`/ratgeber/${a.slug}`} class="group flex items-start justify-between gap-6 py-6">
+                <span>
+                  <span class="block text-xl md:text-2xl font-extrabold tracking-tight text-ink group-hover:text-brand-600 transition-colors">{a.h1}</span>
+                  <span class="mt-2 block text-gray-600 leading-relaxed">{a.kurz.split('. ')[0]}.</span>
+                </span>
+                <Icon name="chevron" class="mt-2 h-5 w-5 shrink-0 text-brand-600 transition-transform group-hover:translate-x-1" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <EmergencyBanner />
+</BaseLayout>

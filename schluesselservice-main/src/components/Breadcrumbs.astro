@@ -1,0 +1,40 @@
+---
+/**
+ * Brotkrumen: sichtbare Leiste unter dem Hero + BreadcrumbList-Schema.
+ * Das letzte Element ist die aktuelle Seite (ohne Link).
+ * Startseite wird automatisch vorangestellt.
+ */
+import { jsonLd } from '../lib/jsonld';
+import { SITE_URL } from '../lib/site';
+
+interface Crumb { label: string; href?: string }
+interface Props { items: Crumb[] }
+
+const { items } = Astro.props;
+const all: Crumb[] = [{ label: 'Startseite', href: '/' }, ...items];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: `${SITE_URL}${c.href.endsWith('/') ? c.href : `${c.href}/`}` } : {}),
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={jsonLd(schema)} />
+<nav aria-label="Brotkrumennavigation" class="bg-gray-50 border-b border-gray-100">
+  <ol class="container-main flex flex-wrap items-center gap-x-2 gap-y-1 py-3 text-xs text-gray-500">
+    {all.map((c, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span class="text-gray-300" aria-hidden="true">/</span>}
+        {c.href && i < all.length - 1
+          ? <a href={c.href} class="hover:text-brand-600 transition-colors">{c.label}</a>
+          : <span class="text-gray-700 font-medium" aria-current="page">{c.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
