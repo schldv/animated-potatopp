@@ -5,7 +5,7 @@
  * Aufbau je Artikel: kurze Antwort oben (für Leser und KI-Suchmaschinen
  * zitierfähig), dann Abschnitte, dann FAQ (FAQPage-Schema).
  */
-import { PRICE_GROUPS } from './prices';
+import { PRICE_GROUPS, PRICES_CONFIRMED } from './prices';
 
 const tuerAb = PRICE_GROUPS[0].zeilen[0].ab;
 const nachtAb = PRICE_GROUPS[0].zeilen[2].ab;
@@ -56,7 +56,9 @@ export const ARTICLES: Article[] = [
       {
         h2: 'Was eine zugefallene Tür kostet',
         p: [
-          `Bei uns kostet eine zugefallene Tür werktags tagsüber ab ${tuerAb} €, nachts ab ${nachtAb} €, am Wochenende und an Feiertagen ab ${wochenendeAb} €. Ist die Tür abgeschlossen, kommen ${abgeschlossenPlus} € hinzu. Alle Preise inklusive MwSt.; den genauen Preis nennen wir vor der Anfahrt.`,
+          PRICES_CONFIRMED
+            ? `Bei uns kostet eine zugefallene Tür werktags tagsüber ab ${tuerAb} €, nachts ab ${nachtAb} €, am Wochenende und an Feiertagen ab ${wochenendeAb} €. Ist die Tür abgeschlossen, kommen ${abgeschlossenPlus} € hinzu. Alle Preise inklusive MwSt.; den genauen Preis nennen wir vor der Anfahrt.`
+            : `Bei uns kostet eine zugefallene Tür werktags tagsüber ab ${tuerAb} € inklusive MwSt. Nachts, am Wochenende, an Feiertagen und bei abgeschlossener Tür gelten Zuschläge — den genauen Preis nennen wir vor der Anfahrt.`,
         ],
       },
       {
@@ -94,7 +96,9 @@ export const ARTICLES: Article[] = [
       },
       {
         h2: 'Unsere Preise im Überblick',
-        p: [`Türöffnung ab ${tuerAb} € (werktags), nachts ab ${nachtAb} €, Wochenende und Feiertag ab ${wochenendeAb} €, abgeschlossene Tür + ${abgeschlossenPlus} €. Die vollständige Liste mit Zylindertausch, Autoöffnung und Tresor finden Sie auf unserer Preisseite.`],
+        p: [PRICES_CONFIRMED
+          ? `Türöffnung ab ${tuerAb} € (werktags), nachts ab ${nachtAb} €, Wochenende und Feiertag ab ${wochenendeAb} €, abgeschlossene Tür + ${abgeschlossenPlus} €. Die vollständige Liste mit Zylindertausch, Autoöffnung und Tresor finden Sie auf unserer Preisseite.`
+          : `Türöffnung ab ${tuerAb} € (werktags, inklusive MwSt.). Für Nacht, Wochenende, Feiertag und abgeschlossene Türen sowie für alle weiteren Leistungen nennen wir den Preis verbindlich am Telefon. Mehr auf unserer Preisseite.`],
       },
       {
         h2: 'So erkennen Sie überhöhte Preise',
@@ -107,7 +111,7 @@ export const ARTICLES: Article[] = [
       },
     ],
     faq: [
-      { question: 'Ist die Anfahrt extra?', answer: 'Bei uns ist die Anfahrt im Einsatzgebiet im Preis enthalten. Fragen Sie bei jedem Anbieter vorher ausdrücklich nach Anfahrtskosten.' },
+      { question: 'Ist die Anfahrt extra?', answer: PRICES_CONFIRMED ? 'Bei uns ist die Anfahrt im Einsatzgebiet im Preis enthalten. Fragen Sie bei jedem Anbieter vorher ausdrücklich nach Anfahrtskosten.' : 'Fragen Sie bei jedem Anbieter vorher ausdrücklich nach Anfahrtskosten. Wir nennen sie Ihnen zusammen mit dem Preis, bevor jemand losfährt.' },
       { question: 'Muss ich sofort bezahlen?', answer: 'Üblich ist die Zahlung nach der Arbeit — bar, mit EC- oder Kreditkarte. Sie bekommen eine vollständige Rechnung.' },
     ],
     related: [{ href: '/preise', label: 'Alle Preise' }, { href: '/ratgeber/abzocke-schluesseldienst-erkennen', label: 'Abzocke erkennen' }],
@@ -281,7 +285,7 @@ export const ARTICLES: Article[] = [
         h2: 'Keyless und moderne Fahrzeuge',
         p: [
           'Bei Keyless-Systemen und manchen neueren Modellen ist eine Öffnung von außen nicht immer möglich, ohne Elektronik oder Dichtungen zu beschädigen. Das sagen wir Ihnen ehrlich am Telefon, bevor jemand losfährt.',
-          `Eine Autoöffnung kostet bei uns ab ${autoAb} €; den genauen Preis nennen wir vorab.`,
+          PRICES_CONFIRMED ? `Eine Autoöffnung kostet bei uns ab ${autoAb} €; den genauen Preis nennen wir vorab.` : 'Den Preis für eine Autoöffnung nennen wir Ihnen vorab am Telefon.',
         ],
       },
     ],
@@ -311,7 +315,7 @@ export const ARTICLES: Article[] = [
         h2: 'Wenn das nicht hilft',
         p: [
           'Ein Fachbetrieb öffnet je nach Schloss durch Manipulation, über den Austausch des Schlosses oder — wenn nichts anderes geht — mit einer gezielten Bohrung, die anschließend wieder fachgerecht verschlossen wird. Gebohrt wird nur nach Ihrer Freigabe.',
-          `Eine Tresoröffnung kostet bei uns ab ${tresorAb} €, abhängig von Modell und Sicherheitsstufe. Den Preis nennen wir vorab.`,
+          PRICES_CONFIRMED ? `Eine Tresoröffnung kostet bei uns ab ${tresorAb} €, abhängig von Modell und Sicherheitsstufe. Den Preis nennen wir vorab.` : 'Der Preis hängt von Modell und Sicherheitsstufe ab — wir nennen ihn vorab am Telefon.',
         ],
       },
       {
@@ -387,7 +391,7 @@ export const ARTICLES: Article[] = [
       },
       {
         h2: 'Was es kostet',
-        p: [`Ein Sicherheitszylinder kostet bei uns ab ${sicherheitszylinderAb} € zuzüglich Einbau. Wir messen vor Ort, beraten zur passenden Klasse und nennen den Preis vorab.`],
+        p: [PRICES_CONFIRMED ? `Ein Sicherheitszylinder kostet bei uns ab ${sicherheitszylinderAb} € zuzüglich Einbau. Wir messen vor Ort, beraten zur passenden Klasse und nennen den Preis vorab.` : 'Wir messen vor Ort, beraten zur passenden Klasse und nennen den Preis vorab — inklusive Einbau.'],
       },
     ],
     faq: [

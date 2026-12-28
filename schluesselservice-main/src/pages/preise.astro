@@ -14,7 +14,7 @@ import Footer from '../components/Footer.astro';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import Icon from '../components/Icon.astro';
 import { jsonLd } from '../lib/jsonld';
-import { PRICE_GROUPS, PRICE_FACTS, fmtPrice } from '../data/prices';
+import { PRICE_GROUPS, PRICE_FACTS, fmtPrice, priceVisible, PRICES_CONFIRMED } from '../data/prices';
 
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
@@ -27,7 +27,7 @@ const offerSchema = {
   name: 'Preise Schlüsseldienst Schmidt',
   url: `${SITE_URL}/preise/`,
   itemListElement: PRICE_GROUPS.flatMap(g => g.zeilen)
-    .filter(z => z.hinweis !== 'auf Angebot' && z.hinweis !== 'Aufschlag')
+    .filter(z => z.hinweis !== 'auf Angebot' && z.hinweis !== 'Aufschlag' && priceVisible(z))
     .map(z => ({
       '@type': 'Offer',
       name: z.detail ? `${z.leistung} (${z.detail})` : z.leistung,
@@ -38,8 +38,8 @@ const offerSchema = {
 };
 
 const faq = [
-  { question: 'Was kostet eine Türöffnung?', answer: `Eine zugefallene Tür öffnen wir werktags tagsüber ab ${PRICE_GROUPS[0].zeilen[0].ab} €. Abends, nachts, am Wochenende und an Feiertagen gelten die Preise aus der Tabelle oben. Den genauen Preis nennen wir am Telefon, bevor jemand losfährt.` },
-  { question: 'Ist die Anfahrt im Preis enthalten?', answer: `${PRICE_FACTS.anfahrt}. Es gibt keine versteckte Anfahrtspauschale.` },
+  { question: 'Was kostet eine Türöffnung?', answer: `Eine zugefallene Tür öffnen wir werktags tagsüber ab ${PRICE_GROUPS[0].zeilen[0].ab} €. Abends, nachts, am Wochenende und an Feiertagen gelten ${PRICES_CONFIRMED ? 'die Preise aus der Tabelle oben' : 'Zuschläge'}. Den genauen Preis nennen wir am Telefon, bevor jemand losfährt.` },
+  { question: 'Ist die Anfahrt im Preis enthalten?', answer: PRICES_CONFIRMED ? `${PRICE_FACTS.anfahrt}. Es gibt keine versteckte Anfahrtspauschale.` : `${PRICE_FACTS.anfahrt} — zusammen mit dem Preis für die Öffnung, bevor jemand losfährt.` },
   { question: 'Warum kostet eine abgeschlossene Tür mehr?', answer: 'Eine nur zugefallene Tür öffnen wir meist in wenigen Minuten über die Falle. Ist die Tür abgeschlossen, muss das Schloss selbst geöffnet werden — das dauert länger und braucht anderes Werkzeug.' },
   { question: 'Wann wird gebohrt — und kostet das extra?', answer: 'Gebohrt wird nur, wenn es nicht anders geht, und nur nach Ihrer Zustimmung. Dann brauchen Sie einen neuen Zylinder; dessen Preis nennen wir vorher.' },
   { question: 'Wie kann ich bezahlen?', answer: `${PRICE_FACTS.zahlung}. Sie erhalten immer eine vollständige Rechnung mit allen Positionen.` },
@@ -54,10 +54,10 @@ const faq = [
     <DoorHero
       title="Preise"
       subline="Vorher gesagt, nachher bezahlt."
-      text="Den verbindlichen Preis nennen wir am Telefon — bevor jemand losfährt. Alle Preise inklusive MwSt. und Anfahrt."
+      text={`Den verbindlichen Preis nennen wir am Telefon — bevor jemand losfährt. Alle Preise inklusive MwSt.${PRICES_CONFIRMED ? ' und Anfahrt' : ''}.`}
       facts={[
         { value: `Ab ${PRICE_GROUPS[0].zeilen[0].ab} €`, label: 'Türöffnung werktags' },
-        { value: 'Inklusive', label: 'Anfahrt und MwSt.' },
+        { value: PRICE_FACTS.anfahrtKurz, label: 'Anfahrtskosten' },
         { value: 'Vorab', label: 'Preis am Telefon' },
       ]}
     />
