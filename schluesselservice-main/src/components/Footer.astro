@@ -49,11 +49,11 @@ const qrCode = await qrSvg(`tel:${phone}`);
         auch nachts, auch an Feiertagen.
       </p>
       <div class="mt-9 flex flex-col sm:flex-row gap-3">
-        <a href="/schluesseldienst-schmidt.vcf" download="schluesseldienst-schmidt.vcf" class="btn-sun px-6 py-3.5 text-lg">
+        <a href="/schluesseldienst-schmidt.vcf" download="schluesseldienst-schmidt.vcf" class="btn-sun btn-lg">
           <Icon name="download" class="h-5 w-5" />
           Ins Handy speichern
         </a>
-        <a href={`tel:${phone}`} class="btn-ghost-light px-6 py-3.5 text-lg">
+        <a href={`tel:${phone}`} class="btn-ghost-light btn-lg">
           <Icon name="phone" class="h-5 w-5" />
           <span class="tabular-nums">{phoneDisplay}</span>
         </a>

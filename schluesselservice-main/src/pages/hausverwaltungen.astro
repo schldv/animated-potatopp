@@ -85,7 +85,7 @@ const faq = [
 
     <section class="py-20 md:py-24 bg-mist">
       <div class="container-main grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:items-center">
-        <div>
+        <div class="min-w-0">
           <h2 class="section-title">So arbeiten wir mit Verwaltungen</h2>
           <ol class="mt-8 space-y-6">
             {[
@@ -100,8 +100,8 @@ const faq = [
               </li>
             ))}
           </ol>
-          <a href={`tel:${phone}`} class="btn-sun mt-10 px-6 py-3.5 text-lg">
-            <Icon name="phone" class="h-5 w-5" /> Gespräch vereinbaren: {phoneDisplay}
+          <a href={`tel:${phone}`} class="btn-sun btn-lg mt-10">
+            <Icon name="phone" class="h-5 w-5" /> Gespräch vereinbaren<span class="hidden sm:inline">: {phoneDisplay}</span>
           </a>
         </div>
         <figure>

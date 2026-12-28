@@ -10,6 +10,8 @@
  * Objekt (Rendering oder echtes Foto) statt der Tür: Es sitzt rechts und
  * läuft nach links weich in das Türblau aus, der Text bleibt auf reinem Blau.
  */
+import Icon from './Icon.astro';
+
 export interface Fact { value: string; label: string }
 export interface HeroVisual {
   src: string;
@@ -122,11 +124,11 @@ const TYPE = {
       <div class:list={['flex flex-col gap-5 pb-8', !narrow && 'sm:flex-row sm:items-center sm:gap-8']}>
         <a
           href={`tel:${phone}`}
-          class="inline-flex flex-col self-start rounded-md bg-sun px-6 py-3 text-ink shadow-[0_14px_30px_-16px_rgb(0_0_0/0.7)] transition-colors hover:bg-sun-deep active:scale-[0.98]"
+          class="btn-sun btn-lg self-start text-[1.125rem]"
           aria-label={`Schlüsseldienst ${city} jetzt anrufen: ${phoneDisplay}`}
         >
-          <span class="text-sm font-semibold">Jetzt anrufen</span>
-          <span class="text-[1.875rem] font-extrabold leading-tight tracking-[-0.02em] tabular-nums">{phoneDisplay}</span>
+          <Icon name="phone" />
+          <span class="tabular-nums">{phoneDisplay}</span>
         </a>
         {(text || note) && (
           <div class="max-w-[24rem] text-[0.9375rem] leading-relaxed text-white/85">

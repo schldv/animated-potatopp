@@ -212,7 +212,7 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
       <div class="bg-mist rounded-lg p-6 text-center">
         <p class="text-gray-700 font-semibold mb-2">Preisauskunft am Telefon</p>
         <p class="text-gray-600 text-sm">Schildern Sie uns Ihren Fall in {city.name} — wir nennen Ihnen den Preisrahmen, bevor ein Techniker losfährt.</p>
-        <a href={`tel:${phone}`} class="btn-call justify-center inline-flex mt-4">
+        <a href={`tel:${phone}`} class="btn-call btn-lg mt-4">
           <Icon name="phone" class="h-5 w-5" />
           {phoneDisplay}
         </a>
@@ -225,7 +225,7 @@ const introImg = serviceIntroImage(service.slug, service.heroImage);
     <section class="bg-door text-white">
       <div class="container-main flex flex-col gap-5 py-12 md:flex-row md:items-center md:justify-between">
         <p class="max-w-[40rem] text-xl md:text-2xl font-extrabold leading-snug">Sie verwalten mehrere Objekte? Schließanlagen, Mieterwechsel und Notöffnung aus einer Hand.</p>
-        <a href="/hausverwaltungen" class="btn-sun shrink-0 px-6 py-3.5 text-[1.0625rem]">Für Hausverwaltungen</a>
+        <a href="/hausverwaltungen" class="btn-sun btn-lg shrink-0">Für Hausverwaltungen</a>
       </div>
     </section>
   )}

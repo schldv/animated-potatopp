@@ -66,7 +66,7 @@
 
   /* Signatur: Schlüssel-Gelb. Nur als Fläche, Text darauf immer in Tinte. */
   --color-sun: #f2b705;
-  --color-sun-deep: #ffcb2e;
+  --color-sun-deep: #dfa800;   /* Hover: dunkler, nicht heller */
 
   /* „Grau“ ist durchgehend leicht blau getönt, damit alle Flächen zur Tür passen. */
   --color-gray-50: #f2f6fc;
@@ -152,40 +152,35 @@
     @apply text-lg md:text-xl text-graphite leading-relaxed;
   }
 
-  /* Buttons. Primär = Türblau, Anruf auf Blau = Gelb, auf dunklem Grund = Weiß. */
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-door text-white text-[0.9375rem] font-semibold px-5 py-2.5;
-    transition: background-color 160ms ease, transform 160ms var(--ease-out-quint);
+  /* Buttons: eine Grundform für alle Varianten.
+     Größen: Standard 48 px, .btn-sm 40 px, .btn-lg 56 px.
+     Varianten: .btn-sun (Anruf), .btn-call/.btn-primary (Türblau),
+     .btn-ghost-light (auf Blau), .btn-light (weiß).
+     Ruhig: Semibold, kein Schatten, Hover dunkelt ab, Druck gibt leicht nach. */
+  .btn-sun, .btn-call, .btn-primary, .btn-light, .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold leading-none select-none;
+    height: 3rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+    letter-spacing: 0.005em;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out-quint);
   }
-  .btn-primary:hover { background: var(--color-door-deep); }
-  .btn-primary:active { transform: scale(0.97); }
+  .btn-sun:active, .btn-call:active, .btn-primary:active, .btn-light:active, .btn-ghost-light:active { transform: scale(0.98); }
+  .btn-sun svg, .btn-call svg, .btn-primary svg, .btn-light svg, .btn-ghost-light svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
 
-  .btn-call {
-    @apply inline-flex items-center gap-2.5 rounded-md bg-door text-white font-semibold text-lg px-7 py-3.5;
-    transition: background-color 160ms ease, transform 160ms var(--ease-out-quint);
-  }
-  .btn-call:hover { background: var(--color-door-deep); }
-  .btn-call:active { transform: scale(0.97); }
-
-  .btn-sun {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-md bg-sun text-ink font-bold;
-    transition: background-color 160ms ease, transform 160ms var(--ease-out-quint);
-  }
+  .btn-sun { background: var(--color-sun); color: var(--color-ink); }
   .btn-sun:hover { background: var(--color-sun-deep); }
-  .btn-sun:active { transform: scale(0.97); }
+  .btn-call, .btn-primary { background: var(--color-door); color: #fff; }
+  .btn-call:hover, .btn-primary:hover { background: var(--color-door-deep); }
+  .btn-light { background: #fff; color: var(--color-ink); }
+  .btn-light:hover { background: var(--color-gray-100); }
+  .btn-ghost-light { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+  .btn-ghost-light:hover { background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); }
 
-  .btn-light {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-md bg-white text-ink font-semibold;
-    transition: background-color 160ms ease, transform 160ms var(--ease-out-quint);
-  }
-  .btn-light:hover { background: #ebebef; }
-  .btn-light:active { transform: scale(0.97); }
-
-  .btn-ghost-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-md text-white font-semibold border border-white/35;
-    transition: background-color 160ms ease, border-color 160ms ease;
-  }
-  .btn-ghost-light:hover { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.6); }
+  .btn-sm { height: 2.5rem; padding-inline: 1rem; font-size: 0.875rem; }
+  .btn-lg { height: 3.5rem; padding-inline: 1.75rem; font-size: 1.0625rem; }
+  .btn-sm svg { width: 1rem; height: 1rem; }
+  .btn-lg svg { width: 1.25rem; height: 1.25rem; }
 
   /* Textlink: Türblau, unterstrichen. */
   .link-more {
@@ -355,3 +350,25 @@
 .bizcard-line { background: linear-gradient(90deg, #a8822f, #f0d79a 45%, #b48a3a); }
 .bizcard-foil { filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.6)) drop-shadow(0 1px 1px rgb(120 85 20 / 0.35)); }
 .bizcard-qr svg { display: block; width: 100%; height: auto; }
+
+/* Navigation: aktive Seite mit gelber Linie an der Unterkante der Leiste,
+   beim Hover blendet eine dezente Linie ein. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--color-sun);
+  transform: scaleX(0);
+  transition: transform 200ms var(--ease-out-quint), opacity 150ms ease;
+}
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:not([aria-current="page"]):hover::after { transform: scaleX(1); opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after { transition: none; }
+}
