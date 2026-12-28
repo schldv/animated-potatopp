@@ -3,11 +3,12 @@
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const siteUrl = 'https://www.IHRE-DOMAIN.de';
+const siteUrl = SITE_URL;
 const title = 'Datenschutzerklärung | Schlüsseldienst Schmidt';
 const description = 'Datenschutzerklärung gemäß DSGVO der Schlüsseldienst Schmidt, Essen.';
 ---

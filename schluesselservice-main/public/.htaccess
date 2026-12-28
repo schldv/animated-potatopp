@@ -1,0 +1,75 @@
+# Apache-Konfiguration für das Hosting bei IONOS (Deploy Now).
+#
+# IONOS liest weder vercel.json noch public/_headers / public/_redirects —
+# ohne diese Datei gab es live keine CSP, keine Sicherheitsheader und keine
+# echten 301-Weiterleitungen. Inhalte müssen mit vercel.json und _headers
+# synchron bleiben.
+#
+# Bewusst NICHT hier: http→https und www→ohne-www. Das erledigt IONOS bereits
+# selbst (geprüft) — eigene Regeln dafür können hinter dem IONOS-Proxy zu
+# Weiterleitungsschleifen führen.
+#
+# Alles steht in <IfModule>, damit ein fehlendes Modul nie einen 500er auslöst.
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# --- Weiterleitungen (301) --------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Alter Slug mit Tippfehler (fehlendes "r").
+  RewriteRule ^leistungen/tresooeffnung/?$ /leistungen/tresoroeffnung/ [R=301,L]
+
+  # macOS-Duplikate („… 2“) waren versehentlich veröffentlicht und standen in
+  # der Sitemap (z. B. /aachen 2/, /aachen/faq 2/). Auf die echte Seite leiten,
+  # damit bereits gecrawlte Adressen ihr Signal an das Original abgeben.
+  RewriteRule ^(.+)\s2/?$ /$1/ [R=301,L]
+</IfModule>
+
+# --- Dateitypen ---------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType text/vcard .vcf
+  AddCharset utf-8 .vcf .txt .xml .html .css .js
+</IfModule>
+
+# --- Sicherheitsheader (wie public/_headers) ---------------------------------
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=()"
+  Header always set Strict-Transport-Security "max-age=300; includeSubDomains"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-DNS-Prefetch-Control "off"
+
+  # Kontaktdatei immer als Download, damit Handys sie als Kontakt anlegen.
+  <FilesMatch "\.vcf$">
+    Header set Content-Disposition "attachment; filename=\"schluesseldienst-schmidt.vcf\""
+  </FilesMatch>
+
+  # --- Caching (Ladezeit / Core Web Vitals) ---------------------------------
+  # HTML immer frisch prüfen: neue Deployments sind sofort sichtbar.
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Bilder und Schriften: 30 Tage.
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # Astro-Bundles tragen einen Inhalts-Hash im Namen (z. B. Footer.CGNTz31k.css)
+  # und ändern sich nie — ein Jahr, unveränderlich.
+  <FilesMatch "\.[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# --- Komprimierung -----------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml text/vcard application/json
+</IfModule>

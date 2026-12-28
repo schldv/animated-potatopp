@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import { PAGE_HERO_VISUALS } from '../data/serviceImages';
 import DoorHero from '../components/DoorHero.astro';
@@ -10,7 +11,7 @@ import Footer from '../components/Footer.astro';
 const firmName = 'Schlüsseldienst Schmidt';
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
-const siteUrl = 'https://www.IHRE-DOMAIN.de';
+const siteUrl = SITE_URL;
 const title = `Kontakt – Schlüsseldienst Essen & NRW, 24h Notdienst`;
 const description = `Schlüsseldienst Schmidt erreichen Sie rund um die Uhr telefonisch: ${phoneDisplay}. 24h Notdienst, Preisauskunft vor dem Einsatz — Essen & ganz NRW.`;
 ---

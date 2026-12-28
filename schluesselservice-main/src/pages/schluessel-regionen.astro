@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { CITIES } from '../data/cities';
 
 const firmName = 'Schlüsseldienst Schmidt';
-const siteUrl = 'https://www.IHRE-DOMAIN.de';
+const siteUrl = SITE_URL;
 const title = `Einsatzgebiet – Schlüsseldienst in 68 Städten in NRW`;
 const description = `Alle Städte im Einsatzgebiet unseres Schlüsseldienstes: Ruhrgebiet, Düsseldorf, Köln, Wuppertal, Münster und 70+ weitere Städte in NRW. Türöffnung 24h.`;
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
@@ -24,7 +25,7 @@ const { cityData } = Astro.props;
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
 const firmName = 'Schlüsseldienst Schmidt';
-const siteUrl = 'https://www.IHRE-DOMAIN.de';
+const siteUrl = SITE_URL;
 
 // Reaktionszeit: nur die beiden Werte verwenden, die auf der Website bereits belegt sind.
 const isHeadquarters = cityData.distanceKm === 0;

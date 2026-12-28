@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { SITE_URL } from '../lib/site';
 import { jsonLd } from '../lib/jsonld';
 
 export interface Props {
@@ -20,7 +21,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const siteUrl = 'https://www.IHRE-DOMAIN.de';
+const siteUrl = SITE_URL;
 const firmName = 'Schlüsseldienst Schmidt';
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
@@ -66,12 +67,30 @@ const originNotice = `<!--
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': ['Locksmith', 'LocalBusiness'],
+  '@id': `${siteUrl}/#betrieb`,
   name: firmName,
   telephone: phone,
-  url: siteUrl,
+  url: `${siteUrl}/`,
   image: ogImage,
-  priceRange: '€€',
+  logo: `${siteUrl}/images/logo-schluesseldienst-schmidt.png`,
+  priceRange: 'ab 79 €',
+  currenciesAccepted: 'EUR',
+  paymentAccepted: 'Bargeld, EC-Karte, Kreditkarte',
   openingHours: 'Mo-Su 00:00-24:00',
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: phone,
+    contactType: 'emergency',
+    availableLanguage: ['de'],
+    areaServed: 'DE-NW',
+    hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: address.streetAddress,
@@ -101,6 +120,10 @@ const localBusinessSchema = {
     ].map(s => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.name, description: s.description },
+      // Nur die Türöffnung hat einen belegten Startpreis (Preismodell im Handoff).
+      ...(s.name.startsWith('Türöffnung')
+        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: 79, priceCurrency: 'EUR' } }
+        : {}),
     })),
   },
 };
@@ -131,6 +154,9 @@ const mergedSchema = schema ?? localBusinessSchema;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Schlüsseldienst Schmidt: Tür zu? Wir machen auf. 24/7 Notdienst in Essen und NRW, 0155 11447266" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content={firmName} />
 
@@ -152,11 +178,8 @@ const mergedSchema = schema ?? localBusinessSchema;
       '@type': 'WebSite',
       name: firmName,
       url: siteUrl,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: `${siteUrl}/?q={search_term_string}` },
-        'query-input': 'required name=search_term_string',
-      },
+      inLanguage: 'de-DE',
+      publisher: { '@id': `${siteUrl}/#betrieb` },
     })} />
 
     <!-- Seitenspezifisches JSON-LD (z.B. BreadcrumbList) -->

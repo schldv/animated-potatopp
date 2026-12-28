@@ -83,7 +83,11 @@ export function cityServiceTitle(city: City, service: Service): string {
 
 /** Meta Description, ca. 140–160 Zeichen. */
 export function cityServiceDescription(city: City, service: Service, phone: string): string {
-  return `${service.shortName} in ${city.name} vom Fachbetrieb: 24h erreichbar, Preisauskunft vor dem Einsatz, Einsatz im gesamten Stadtgebiet. Jetzt anrufen: ${phone}`;
+  const long = `${service.shortName} in ${city.name} vom Fachbetrieb: 24h erreichbar, Preisauskunft vor dem Einsatz, Einsatz im gesamten Stadtgebiet. Jetzt anrufen: ${phone}`;
+  // Google kürzt ab ca. 160 Zeichen — bei langen Städte-/Leistungsnamen die
+  // Stadtgebiet-Angabe weglassen, damit die Nummer sichtbar bleibt.
+  if (long.length <= 160) return long;
+  return `${service.shortName} in ${city.name} vom Fachbetrieb: 24h erreichbar, Preisauskunft vor dem Einsatz. Jetzt anrufen: ${phone}`;
 }
 
 /**

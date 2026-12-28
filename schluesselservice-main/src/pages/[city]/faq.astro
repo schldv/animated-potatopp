@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_URL } from '../../lib/site';
 import EmergencyBanner from '../../components/EmergencyBanner.astro';
 import { serviceHeroVisual, PAGE_HERO_VISUALS } from '../../data/serviceImages';
 import DoorHero from '../../components/DoorHero.astro';
@@ -18,11 +19,15 @@ export function getStaticPaths() {
 const { city } = Astro.props;
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
-const siteUrl = 'https://www.IHRE-DOMAIN.de';
+const siteUrl = SITE_URL;
 const pageUrl = `${siteUrl}/${city.slug}/faq`;
 
 const title = `Häufige Fragen – Schlüsseldienst ${city.name}`;
-const description = `Antworten rund um den Schlüsseldienst in ${city.name}: Anfahrt, Kosten, Erreichbarkeit, Berechtigungsnachweis und Stadtteile. Jetzt anrufen: ${phoneDisplay}`;
+const descriptionLong = `Antworten rund um den Schlüsseldienst in ${city.name}: Anfahrt, Kosten, Erreichbarkeit, Berechtigungsnachweis und Stadtteile. Jetzt anrufen: ${phoneDisplay}`;
+// Google kürzt ab ca. 160 Zeichen — bei langen Stadtnamen kürzere Fassung.
+const description = descriptionLong.length <= 160
+  ? descriptionLong
+  : `Antworten rund um den Schlüsseldienst in ${city.name}: Anfahrt, Kosten, Erreichbarkeit und Stadtteile. Jetzt anrufen: ${phoneDisplay}`;
 
 const faqItems = cityGeneralFaq(city, CITY_SERVICES.map(s => s.shortName));
 const responseTime = responseTimeFor(city);

@@ -9,6 +9,19 @@
 > überholt (es beschrieb einen Ein-Leistungs-Betrieb mit Kontaktformular). Es wurde vollständig
 > gegen den tatsächlichen Code-Stand abgeglichen. **Bei Widersprüchen gilt immer der Code.**
 
+> 🆕 **Stand 2026-12-28 (Redesign + SEO-Session) — hat Vorrang vor älteren Abschnitten:**
+> - **Domain:** `https://schlüsseldienst-schmidt24.de` **ohne www** (www leitet bei IONOS per 301 um).
+>   Zentral in `src/lib/site.ts` (`SITE_URL`, Punycode) und `astro.config.mjs` (`site`). Kein `IHRE-DOMAIN` mehr.
+> - **Hosting: IONOS Deploy Now (Apache)**, nicht Vercel/Netlify. Header, CSP, 301-Weiterleitungen und Caching
+>   stehen in `public/.htaccess`. `vercel.json` / `_headers` / `_redirects` werden live **nicht** gelesen,
+>   bleiben aber synchron für einen möglichen Wechsel.
+> - **Startseite ist indexierbar** (früheres `noindex` entfernt) und nutzt das gemeinsame Firmenschema aus `BaseLayout`.
+> - **macOS-Duplikate („… 2“) entfernt** (lagen als 212 Doppelseiten in der Sitemap); Sicherung unter
+>   `../_duplikate-sicherung/`. Alte Duplikat-URLs leiten per `.htaccess` auf das Original.
+> - **Offen (braucht Inhaber):** einheitliche Firmenanschrift (Schema/Impressum: Köln, Im Mediapark 5 —
+>   passt nicht zum Essen-Fokus), Google Business Profile, echte Bewertungen, echte Team-Fotos.
+> - **Deploy:** Push auf `main` von `schldv/animated-potatopp` baut und veröffentlicht automatisch über IONOS.
+
 ---
 
 # Projektübersicht

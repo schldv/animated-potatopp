@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_URL } from '../../lib/site';
 import EmergencyBanner from '../../components/EmergencyBanner.astro';
 import { serviceHeroVisual, serviceIntroImage, PAGE_HERO_VISUALS } from '../../data/serviceImages';
 import DoorHero from '../../components/DoorHero.astro';
@@ -23,7 +24,7 @@ const { service } = Astro.props;
 const firmName = 'Schlüsseldienst Schmidt';
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
-const siteUrl = 'https://www.IHRE-DOMAIN.de';
+const siteUrl = SITE_URL;
 const pageUrl = `${siteUrl}/leistungen/${service.slug}`;
 
 // Die Titles in services.ts enthalten Keyword + Region bereits; kein Marken-Suffix,

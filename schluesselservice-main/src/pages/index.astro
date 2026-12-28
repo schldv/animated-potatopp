@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../lib/site';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import Header from '../components/Header.astro';
 import HomeHero from '../components/HomeHero.astro';
@@ -17,59 +18,11 @@ import { HERO_IMAGES, heroImageForCity } from '../data/heroImages';
 const firmName = 'Schlüsseldienst Schmidt';
 const phone = '+49 155 11447266';
 const phoneDisplay = '0155 11447266';
-const siteUrl = 'https://www.IHRE-DOMAIN.de';
+const siteUrl = SITE_URL;
 
 const title = `Schlüsseldienst Essen 24h – Türöffnung Notdienst | Schmidt`;
 const description = `Ausgesperrt in Essen? Schlüsselnotdienst 24h: zerstörungsfreie Türöffnung, vor Ort in unter 15 Min., Preisauskunft vorab. Jetzt: ${phoneDisplay}`;
 
-const homepageSchema = {
-  '@context': 'https://schema.org',
-  '@type': ['Locksmith', 'LocalBusiness'],
-  name: firmName,
-  telephone: phone,
-  url: siteUrl,
-  priceRange: '€€',
-  openingHours: 'Mo-Su 00:00-24:00',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Im Mediapark 5',
-    postalCode: '50670',
-    addressLocality: 'Köln',
-    addressRegion: 'Nordrhein-Westfalen',
-    addressCountry: 'DE',
-  },
-  areaServed: {
-    '@type': 'GeoCircle',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: 51.4556,
-      longitude: 7.0116,
-    },
-    geoRadius: '100000',
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Schlüsseldienst-Leistungen',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Türöffnung 24h Notdienst',
-          description: 'Zerstörungsfreie Türöffnung bei Aussperrung, 24h täglich, in unter 15 Minuten.',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Tresoröffnung',
-          description: 'Fachgerechte Öffnung von Tresoren, Safes und Wertschutzschränken bei verlorener Kombination, defektem Schloss oder blockiertem Riegelwerk — möglichst zerstörungsfrei.',
-        },
-      },
-    ],
-  },
-};
 
 const faqItems = [
   {
@@ -134,7 +87,7 @@ const homeHeroImage =
   HERO_IMAGES.find(i => i.base !== essenImage.base)!;
 ---
 
-<BaseLayout title={title} description={description} canonical={siteUrl} schema={homepageSchema} noindex={true}>
+<BaseLayout title={title} description={description} canonical={`${siteUrl}/`}>
   <Header />
   <main>
   <HomeHero />
